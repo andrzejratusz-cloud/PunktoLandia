@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf8f3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>PunktoLandia</title>
+<style>
+:root{color-scheme:light;--ink:#22203a;--muted:#656176;--purple:#6342c6;--paper:#faf8f3;--line:#e9e4ee;--white:#fff;--radius:24px}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer;color:inherit;border:0;background:none;touch-action:manipulation}
+button:disabled{cursor:default;opacity:.52}
+:focus-visible{outline:3px solid #8c64ed;outline-offset:3px}
+h1,h2,h3,p{margin:0} h1,h2,h3{line-height:1.14;letter-spacing:-.035em}
+.shell{max-width:1056px;margin:auto;padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right))}
+.top{position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:1px solid #ede9e2;padding-top:env(safe-area-inset-top)}
+.top .shell{display:flex;align-items:center;gap:14px;min-height:74px}
+.brand{display:flex;align-items:center;gap:9px;font-size:1.25rem;font-weight:900;letter-spacing:-.07em;white-space:nowrap}
+.brand-icon{width:35px;height:35px;display:grid;place-items:center;background:#e9dfff;border-radius:11px;font-size:20px}
+.top-progress{margin-left:auto;display:grid;gap:4px;min-width:64px;width:135px}
+.top-progress span{font-weight:800;font-size:.74rem;white-space:nowrap;text-align:right}
+progress{appearance:none;width:100%;height:9px;overflow:hidden;border:0;border-radius:20px;background:#eae1f9;color:var(--purple);display:block}
+progress::-webkit-progress-bar{background:#eae1f9;border-radius:20px}
+progress::-webkit-progress-value{background:var(--purple);border-radius:20px}
+progress::-moz-progress-bar{background:var(--purple);border-radius:20px}
+.balance{display:flex;align-items:center;gap:7px;background:#fff0bc;border-radius:13px;padding:8px 11px;white-space:nowrap;font-size:13px;font-weight:900}
+.balance small{display:block;font-size:10px;line-height:1;color:#68521e}
+.icon-btn,.square{min-width:44px;min-height:44px;border-radius:12px;background:white;border:1px solid var(--line);font-weight:800}
+main{padding-top:27px;padding-bottom:calc(113px + env(safe-area-inset-bottom))}
+.hero{position:relative;overflow:hidden;isolation:isolate;background:#2b1d53;color:#fff;border-radius:30px;padding:clamp(24px,5vw,45px);min-height:248px;display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 32%;gap:10px}
+.hero h1{font-size:clamp(2.05rem,6vw,4rem);font-weight:950;margin:8px 0 10px;letter-spacing:-.075em}
+.hero p{color:#e1d5ff;font-size:clamp(.94rem,2vw,1.08rem)}
+.overline{font-size:.75rem;font-weight:850;text-transform:uppercase;letter-spacing:.13em;color:#e1d5ff}
+.hero-art{position:absolute;z-index:-1;right:0;top:0;width:46%;height:100%;object-fit:cover;object-position:center}
+.hero-meter{margin-top:20px;width:min(360px,100%);display:grid;grid-template-columns:1fr auto;gap:9px;align-items:center;font-weight:850;font-size:.85rem}
+.hero progress::-webkit-progress-bar{background:#514277}.hero progress::-webkit-progress-value{background:#fbd46c}.hero progress::-moz-progress-bar{background:#fbd46c}
+.milestones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0 30px}
+.milestone{display:flex;align-items:center;gap:10px;padding:12px 15px;background:#f0e8fc;border-radius:17px;font-size:.84rem;color:#432e74}
+.milestone:nth-child(2){background:#fff0ca;color:#654814}
+.milestone i{font-style:normal;font-size:1.45rem}.milestone strong{display:block;font-size:.94rem}
+.section-head,.toolbar,.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.section-head{margin:0 0 15px}.section-head h2{font-size:1.65rem}.toolbar{justify-content:flex-start}
+.routine-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));align-items:start;gap:14px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 9px #30224b06}
+.card-head{background:var(--tint,#f0e9ff);padding:14px 15px;flex-wrap:nowrap}
+.card-head h3{font-size:1.23rem;overflow-wrap:anywhere}
+.list-icon,.task-icon{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:#ffffffa6;font-size:1.29rem}
+.card-title{display:flex;align-items:center;gap:9px;min-width:0}.count{white-space:nowrap;border-radius:999px;background:#ffffffb8;padding:3px 8px;font-size:.76rem;font-weight:850}
+.tasks{list-style:none;padding:4px 11px;margin:0}
+.tasks li+li{border-top:1px solid #f0edf3}
+.task{min-height:61px;width:100%;display:flex;align-items:center;text-align:left;gap:8px;padding:7px 0;font-weight:750}
+.task-icon{width:33px;height:35px;background:#f6f3fa;font-size:1.08rem}
+.task-name{flex:1;line-height:1.23;overflow-wrap:anywhere;font-size:.91rem}
+.points{white-space:nowrap;color:#5c3bb0;font-weight:850;font-size:.75rem}
+.check{flex:none;width:22px;height:22px;border:2px solid #dcd3e8;border-radius:8px;text-align:center;line-height:17px;font-size:.89rem}
+.task[aria-pressed=true] .check{background:#6042bd;border-color:#6042bd;color:white}
+.task[aria-pressed=true] .task-name{color:var(--muted);text-decoration:line-through}
+.task:disabled{opacity:.74}
+.nav{position:fixed;z-index:4;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav .shell{max-width:590px;display:grid;grid-template-columns:repeat(4,1fr);padding-top:7px;padding-bottom:7px;gap:4px}
+.nav button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:57px;border-radius:14px;font-size:.74rem;font-weight:850;color:var(--muted)}
+.nav button[aria-current=page]{background:#eee5ff;color:#512da3}.nav b{font-size:1.23rem;line-height:1.25}
+.page-title{margin-bottom:22px}.page-title h1{font-size:clamp(2rem,6vw,3.35rem);margin-bottom:8px}.muted{color:var(--muted)}
+.panel{padding:clamp(14px,3vw,23px);margin-bottom:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:12px;background:#ede5fc;color:#4e2c9b;font-weight:850;text-align:center}
+.primary{background:var(--purple);color:white}.danger{background:#fae8eb;color:#94213d}
+.reward-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:13px;margin-bottom:22px}
+.reward{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:17px}
+.reward h3{flex:1}.reward .btn{width:100%}.reward-icon{font-size:2rem;background:#f3eaff;border-radius:15px;padding:3px 10px}
+.history{margin:12px 0 0;padding:0;list-style:none}.history li{padding:10px 0;border-top:1px solid var(--line)}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px}
+.weekday{text-align:center;font-size:.78rem;font-weight:800}
+.day{display:grid;justify-items:center;align-content:center;gap:2px;min-height:64px;border-radius:10px;background:#f6f2fc;font-size:.8rem;padding:3px 0}
+.day[aria-current=date]{box-shadow:inset 0 0 0 2px var(--purple)}.day span{font-size:.71rem;white-space:nowrap}.day.gold{background:#fff0bd}.day.half{background:#e5d9fb}
+.editor-grid{display:grid;gap:12px}.edit-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
+.edit-label{flex:1 1 185px;overflow-wrap:anywhere}
+.panel h2{margin-bottom:10px}.panel .toolbar{margin-top:12px}
+dialog{background:white;color:var(--ink);border:0;border-radius:22px;width:min(480px,calc(100% - 28px));max-height:calc(100% - 30px);padding:22px;box-shadow:0 16px 60px #1e123749}
+dialog::backdrop{background:#2115338c}
+dialog form{display:grid;gap:13px}dialog p{white-space:pre-line}
+.field{display:grid;gap:4px;font-weight:750}
+input:not([type=checkbox]),select{min-height:46px;padding:8px 10px;border:1px solid #c9bfd9;border-radius:10px;background:white;color:var(--ink);max-width:100%;width:100%;font-size:16px}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:0}.week-options{display:flex;gap:7px 12px;flex-wrap:wrap}.week-options label{display:flex;gap:3px;align-items:center;min-height:35px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--purple)}
+.form-error{color:#992640;font-weight:750}.notice{position:fixed;z-index:5;bottom:calc(82px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);padding:10px 16px;border-radius:14px;background:#2b1d53;color:white;font-weight:800;box-shadow:0 5px 20px #28194545;pointer-events:none}
+.notice:empty{display:none}.confetti{position:fixed;z-index:6;pointer-events:none;inset:0;overflow:hidden}
+.particle{position:absolute;border-radius:2px;width:8px;height:12px;left:50%;top:38%;animation:burst .85s ease-out both}
+@keyframes burst{from{opacity:1;transform:translate(-50%,-50%)} to{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+@media(max-width:500px){.top .shell{gap:6px;min-height:65px}.brand{font-size:1.02rem;gap:5px}.brand-icon{height:27px;width:27px;font-size:16px}.top-progress{width:70px;min-width:45px}.top-progress span{font-size:.68rem}.balance{padding:6px;gap:4px}.balance small{font-size:9px}.top .icon-btn{min-width:35px;min-height:39px}.hero{min-height:205px;grid-template-columns:minmax(0,1fr) 18%;border-radius:23px}.hero-art{width:43%;opacity:.8}.milestone{padding:9px;gap:6px}.milestone i{font-size:1.1rem}.milestone strong{font-size:.85rem}.day{min-height:53px}}
+@media(max-width:350px){.top .shell{padding-inline:7px}.top-progress{width:45px}.top-progress span{font-size:.61rem}.day span{font-size:.63rem}}
+@media(prefers-reduced-motion:reduce){.particle{animation:none;display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="shell">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">⭐</span>PunktoLandia</div>
+    <div class="top-progress"><span id="top-percent">Dziś 0%</span><progress id="top-progress" max="100" value="0" aria-label="Postęp dzisiaj"></progress></div>
+    <div class="balance"><span aria-hidden="true">🪙</span><span><small>Skarbonka</small><span id="wallet">0 pkt</span></span></div>
+    <button class="icon-btn" id="sound" type="button" aria-label="Wycisz dźwięki" aria-pressed="false">🔊</button>
+  </div>
+</header>
+<main id="view" class="shell"></main>
+<nav class="nav" aria-label="Główne zakładki"><div class="shell">
+  <button data-tab="today"><b aria-hidden="true">🏡</b>Dziś</button>
+  <button data-tab="rewards"><b aria-hidden="true">🎁</b>Nagrody</button>
+  <button data-tab="calendar"><b aria-hidden="true">🗓️</b>Kalendarz</button>
+  <button data-tab="manage"><b aria-hidden="true">⚙️</b>Zarządzaj</button>
+</div></nav>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div id="notice" class="notice" role="status"></div>
+<div id="confetti" class="confetti" aria-hidden="true"></div>
+<script>
+'use strict';
+const KEY = 'punktolandia.v1';
+const weekdays = ['Pn','Wt','Śr','Cz','Pt','Sb','Nd'];
+const tints = ['#fff0c2','#dcf5ea','#ede3ff','#ffe5ed'];
+const $ = selector => document.querySelector(selector);
+const view = $('#view');
+const dialog = $('#dialog');
+const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const uid = () => globalThis.crypto?.randomUUID?.() ?? Date.now().toString(36) + Math.random().toString(36).slice(2);
+const clone = value => JSON.parse(JSON.stringify(value));
+const dateKey = (date = new Date()) => [String(date.getFullYear()).padStart(4,'0'), String(date.getMonth()+1).padStart(2,'0'), String(date.getDate()).padStart(2,'0')].join('-');
+const parseDay = key => new Date(key + 'T12:00:00');
+function calendarDate(year, month, day) {
+  const date = new Date(2000,0,1,12);
+  date.setFullYear(year,month,day);
+  return date;
+}
+const validDay = key => typeof key === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(key) && dateKey(parseDay(key)) === key;
+const dateText = (key, options = {dateStyle:'long'}) => new Intl.DateTimeFormat('pl-PL',options).format(parseDay(key));
+const makeTask = ([emoji,name,points]) => ({id:uid(),emoji,name,points,date:''});
+const makeList = (name, emoji, tasks) => ({id:uid(),name,emoji,days:null,tasks:tasks.map(makeTask)});
+function initialState() {
+  const lists = [
+    makeList('Rano','☀️',[
+      ['⏰','Pobudka na czas',10],['🚽','Toaleta',5],['🪥','Mycie zębów',10],
+      ['👕','Ubranie się',10],['🪮','Uczesanie się',5],['🛏️','Posłanie łóżka',15],
+      ['🥣','Zjedzenie śniadania na czas',15],['🎒','Zebranie plecaka',15],['🏫','Zebranie się do wyjścia do szkoły',10]
+    ]),
+    makeList('Popołudnie','🌤️',[
+      ['🍲','Zjedzenie obiadu po szkole',15],['📚','Odrobienie zadań domowych',30],
+      ['🎨','Uczestniczenie w zajęciach dodatkowych',25],['🧸','Zabawa z braciszkiem',25]
+    ]),
+    makeList('Wieczór','🌙',[
+      ['🧹','Porządkowanie pokoju',25],['✏️','Porządkowanie biurka',20],
+      ['🍽️','Zjedzenie kolacji najpóźniej do 20:00',15],['🛁','Umycie się przed spaniem',15],
+      ['🧦','Szykowanie się do spania',10],['💤','Być w łóżku do godz. 21:00',20]
+    ])
+  ];
+  const rewards = [
+    ['🛝','Wyjście na plac zabaw',150],['🎮','Dodatkowe 30 minut bajek / gry',200],
+    ['🍿','Wieczór filmowy z popcornem',300],['🍦','Wyjście na lody lub gofry',350],
+    ['🏊','Wyjście na basen / salę zabaw',600],['⛸️','Wyjście na łyżwy',800],['⛷️','Wyjazd na narty',1500]
+  ].map(([emoji,name,cost]) => ({id:uid(),emoji,name,cost}));
+  return {version:1,schedule:[{date:'0001-01-01',lists}],days:{},rewards,redemptions:[],muted:false};
+}
+
+// Import i odczyt używają tej samej walidacji, zanim dane trafią do aplikacji.
+function validate(data) {
+  const str = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
+  const item = v => v && str(v.id,100) && str(v.name,100) && str(v.emoji,24);
+  const unique = values => new Set(values).size === values.length;
+  const integer = (v,min,max) => Number.isSafeInteger(v) && v >= min && v <= max;
+  const task = v => item(v) && integer(v.points,5,30) && (v.date === '' || validDay(v.date));
+  const group = (v, snapshot) => item(v) && Array.isArray(v.tasks) && v.tasks.every(task) &&
+    (snapshot || v.days === null || (Array.isArray(v.days) && v.days.length > 0 &&
+      unique(v.days) && v.days.every(day => integer(day,0,6))));
+  const groups = (list,snapshot) => Array.isArray(list) && list.every(v => group(v,snapshot)) &&
+    unique(list.map(v => v.id)) && unique(list.flatMap(v => v.tasks.map(t => t.id)));
+  const reward = v => item(v) && integer(v.cost,1,999999);
+  if (!data || data.version !== 1 || typeof data.muted !== 'boolean' ||
+    !Array.isArray(data.schedule) || data.schedule.length === 0 || data.schedule[0]?.date !== '0001-01-01' ||
+    !data.schedule.every((v,i) => v && validDay(v.date) && groups(v.lists,false) &&
+      (!i || v.date > data.schedule[i-1].date)) ||
+    !data.days || Object.prototype.toString.call(data.days) !== '[object Object]' ||
+    !Object.entries(data.days).every(([key,v]) => validDay(key) && v && groups(v.groups,true) &&
+      Array.isArray(v.done) && unique(v.done) && v.done.every(id => v.groups.some(g => g.tasks.some(t => t.id === id)))) ||
+    !Array.isArray(data.rewards) || !data.rewards.every(reward) || !unique(data.rewards.map(v => v.id)) ||
+    !Array.isArray(data.redemptions) || !data.redemptions.every(v => reward(v) && validDay(v.date))) {
+    throw new Error('Ten plik nie jest poprawną kopią PunktoLandii.');
+  }
+  return data;
+}
+let storageIssue = '';
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    return raw === null ? initialState() : validate(JSON.parse(raw));
+  } catch {
+    storageIssue = 'Nie udało się odczytać zapisanych danych. Możesz przywrócić kopię w zakładce Zarządzaj.';
+    return initialState();
+  }
+}
+let state = load();
+function commit(next) {
+  try {
+    localStorage.setItem(KEY,JSON.stringify(next));
+  } catch {
+    announce('Nie udało się zapisać zmian na tym urządzeniu.');
+    return false;
+  }
+  state = next;
+  storageIssue = '';
+  return true;
+}
+const currentLists = (data = state) => data.schedule[data.schedule.length-1].lists;
+function scheduledGroups(key, data = state) {
+  const version = [...data.schedule].reverse().find(v => v.date <= key);
+  const weekday = (parseDay(key).getDay()+6)%7;
+  return version.lists.map(({id,name,emoji,days,tasks},index) => ({
+    id,name,emoji,tint:index%tints.length,
+    tasks:tasks.filter(task => task.date ? task.date === key : days === null || days.includes(weekday))
+  })).filter(group => group.tasks.length);
+}
+const getDay = key => state.days[key] ?? {groups:scheduledGroups(key),done:[]};
+
+// Premie wynikają ze stanu dnia. Cofnięcie zadania automatycznie koryguje saldo.
+function stats({groups,done}) {
+  const selected = new Set(done);
+  const tasks = groups.flatMap(group => group.tasks);
+  const count = done.length;
+  const total = tasks.length;
+  const half = total > 0 && count*2 >= total;
+  const full = total > 0 && count === total;
+  const bonus = (half ? 30 : 0) + (full ? 70 : 0);
+  const points = tasks.reduce((sum,t) => sum + (selected.has(t.id) ? t.points : 0),bonus);
+  return {count,total,half,full,bonus,points,percent:total ? Math.floor(count*100/total) : 0};
+}
+function balance(data = state) {
+  const earned = Object.values(data.days).reduce((sum,day) => sum + stats(day).points,0);
+  return earned - data.redemptions.reduce((sum,reward) => sum + reward.cost,0);
+}
+
+// Wersje harmonogramu zachowują rozkład starszych dni także bez zapisanych odhaczeń.
+// W rozpoczętym dniu zachowujemy już wykonane zadania i wartość zdobytych za nie punktów.
+function editLists(change) {
+  const next = clone(state);
+  const key = dateKey();
+  const lists = clone(currentLists(next));
+  change(lists);
+  const last = next.schedule[next.schedule.length-1];
+  const version = next.schedule.find(v => v.date === key);
+  if (version) version.lists = lists;
+  else {
+    next.schedule.push({date:key,lists});
+    next.schedule.sort((a,b) => a.date.localeCompare(b.date));
+  }
+  if (last.date > key) last.lists = lists;
+  if (next.days[key]) {
+    const previous = next.days[key];
+    const completed = new Map(previous.groups.flatMap(g => g.tasks)
+      .filter(t => previous.done.includes(t.id)).map(t => [t.id,t]));
+    const groups = scheduledGroups(key,next);
+    const retained = new Set(groups.flatMap(g => g.tasks.map(t => t.id)));
+    for (const group of groups) group.tasks = group.tasks.map(t => completed.get(t.id) ?? t);
+    for (const old of previous.groups) {
+      const tasks = old.tasks.filter(t => completed.has(t.id) && !retained.has(t.id));
+      const target = groups.find(g => g.id === old.id);
+      if (target) target.tasks.push(...tasks);
+      else if (tasks.length) groups.push({...old,tasks});
+    }
+    next.days[key] = {groups,done:previous.done};
+  }
+  return commit(next);
+}
+
+let tab = 'today';
+let activeDate = dateKey();
+let month = new Date(parseDay(activeDate).getFullYear(),parseDay(activeDate).getMonth(),1,12);
+let unlocked = false;
+let noticeTimer;
+function announce(message, duration = 2600) {
+  clearTimeout(noticeTimer);
+  $('#notice').textContent = message;
+  noticeTimer = setTimeout(() => { $('#notice').textContent = ''; }, duration);
+}
+function updateHeader() {
+  const {percent} = stats(getDay(dateKey()));
+  $('#top-percent').textContent = 'Dziś ' + percent + '%';
+  $('#top-progress').value = percent;
+  $('#wallet').textContent = balance() + ' pkt';
+  const sound = $('#sound');
+  sound.textContent = state.muted ? '🔇' : '🔊';
+  sound.setAttribute('aria-label',state.muted ? 'Włącz dźwięki' : 'Wycisz dźwięki');
+  sound.setAttribute('aria-pressed',String(state.muted));
+}
+const title = (heading,sub) => `<header class="page-title"><h1>${heading}</h1><p class="muted">${sub}</p></header>`;
+function render(focusKey) {
+  updateHeader();
+  for (const button of document.querySelectorAll('[data-tab]')) {
+    if (button.dataset.tab === tab) button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  }
+  view.innerHTML = (storageIssue ? `<p class="card panel" role="alert">${escape(storageIssue)}</p>` : '') +
+    ({today:renderToday,rewards:renderRewards,calendar:renderCalendar,manage:renderManage}[tab])();
+  if (tab === 'today') drawHero();
+  if (focusKey) [...view.querySelectorAll('[data-focus]')].find(node => node.dataset.focus === focusKey)?.focus({preventScroll:true});
+}
+function renderToday() {
+  const day = getDay(activeDate);
+  const s = stats(day);
+  const today = dateKey();
+  const isToday = activeDate === today;
+  const future = activeDate > today;
+  return `<section class="hero">
+      <canvas class="hero-art" width="470" height="300" aria-hidden="true"></canvas>
+      <div><div class="overline">${dateText(activeDate,{weekday:'long',day:'numeric',month:'long'})}</div>
+      <h1>${isToday ? 'Twoja misja na dziś' : 'Misja z kalendarza'}</h1>
+      <p>${future ? 'Tego dnia zadania będą czekały na Ciebie.' : s.full ? 'Brawo! Wszystkie zadania wykonane.' : 'Każde zadanie to punkty do Twojej skarbonki!'}</p>
+      <div class="hero-meter"><progress aria-label="Postęp wybranego dnia" max="100" value="${s.percent}"></progress><span>${s.count}/${s.total} zadań</span></div></div>
+    </section>
+    <div class="milestones">
+      <div class="milestone"><i aria-hidden="true">${s.half ? '✅' : '⚡'}</i><div><strong>Połowa zadań</strong>+30 pkt${s.half ? ' zdobyte' : ''}</div></div>
+      <div class="milestone"><i aria-hidden="true">${s.full ? '✅' : '🏆'}</i><div><strong>Idealny dzień</strong>+70 pkt${s.full ? ' zdobyte' : ''}</div></div>
+    </div>
+    <div class="section-head"><h2>Zadania <span class="muted">· ${s.points} pkt</span></h2>
+      ${isToday ? '' : '<button class="btn" data-action="go-today">Wróć do dziś</button>'}</div>
+    ${day.groups.length ? `<div class="routine-grid">${day.groups.map(group => `
+      <section class="card">
+        <header class="card-head" style="--tint:${tints[group.tint] ?? tints[0]}"><div class="card-title"><span class="list-icon" aria-hidden="true">${escape(group.emoji)}</span><h3>${escape(group.name)}</h3></div>
+          <span class="count">${group.tasks.filter(t => day.done.includes(t.id)).length}/${group.tasks.length}</span></header>
+        <ul class="tasks">${group.tasks.map(task => {
+          const done = day.done.includes(task.id);
+          return `<li><button class="task" data-action="toggle" data-id="${escape(task.id)}" data-focus="${escape(task.id)}" aria-pressed="${done}" ${future ? 'disabled' : ''}>
+            <span class="task-icon" aria-hidden="true">${escape(task.emoji)}</span><span class="task-name">${escape(task.name)}</span>
+            <span class="points">+${task.points} pkt</span><span class="check" aria-hidden="true">${done ? '✓' : ''}</span></button></li>`;
+        }).join('')}</ul></section>`).join('')}</div>` : '<p class="card panel">Na ten dzień nie ma zaplanowanych zadań.</p>'}`;
+}
+function renderRewards() {
+  const score = balance();
+  return title('Sklepik z nagrodami',`Masz ${score} pkt w skarbonce.`) +
+    (state.rewards.length ? `<div class="reward-grid">${state.rewards.map(reward => `
+      <article class="card reward"><span class="reward-icon" aria-hidden="true">${escape(reward.emoji)}</span><h3>${escape(reward.name)}</h3>
+        <span class="points">${reward.cost} pkt</span><button class="btn primary" data-action="redeem" data-id="${escape(reward.id)}" ${score < reward.cost ? 'disabled' : ''}>Odbierz nagrodę</button></article>`).join('')}</div>` :
+      '<p class="card panel">Sklepik jest pusty. Nagrody można dodać w zakładce Zarządzaj.</p>') +
+    `<section class="card panel"><h2>Historia odebranych nagród</h2>${state.redemptions.length ?
+      `<ul class="history">${[...state.redemptions].reverse().map(reward => `<li><span aria-hidden="true">${escape(reward.emoji)}</span> <strong>${escape(reward.name)}</strong> · ${reward.cost} pkt<br><small class="muted">${dateText(reward.date)}</small></li>`).join('')}</ul>` :
+      '<p class="muted">Tutaj pojawi się Twoja pierwsza nagroda.</p>'}</section>`;
+}
+function renderCalendar() {
+  const year = month.getFullYear();
+  const m = month.getMonth();
+  const daysInMonth = calendarDate(year,m+1,0).getDate();
+  const blanks = (month.getDay()+6)%7;
+  const name = new Intl.DateTimeFormat('pl-PL',{month:'long',year:'numeric'}).format(month);
+  const today = dateKey();
+  const cells = Array.from({length:daysInMonth},(_,i) => {
+    const key = dateKey(calendarDate(year,m,i+1));
+    const s = stats(getDay(key));
+    return `<button class="day ${s.full ? 'gold' : s.half ? 'half' : ''}" data-action="open-day" data-id="${key}" ${key === today ? 'aria-current="date"' : ''}
+      aria-label="${dateText(key)}, ${s.points} pkt, ${s.percent}%"><b>${i+1}</b><span aria-hidden="true">${s.full ? '⭐' : s.half ? '◐' : '·'} ${s.points} pkt</span></button>`;
+  });
+  return title('Kalendarz postępów','Wybierz dzień, aby zobaczyć jego zadania i wynik.') +
+    `<section class="card panel"><div class="section-head"><button class="square" data-action="previous" data-focus="previous" aria-label="Poprzedni miesiąc" ${year===1 && m===0 ? 'disabled' : ''}>‹</button>
+    <h2 style="margin:0;text-transform:capitalize">${name}</h2><button class="square" data-action="next" data-focus="next" aria-label="Następny miesiąc" ${year===9999 && m===11 ? 'disabled' : ''}>›</button></div>
+    <div class="calendar">${weekdays.map(day => `<span class="weekday">${day}</span>`).join('')}
+    ${'<span aria-hidden="true"></span>'.repeat(blanks)}${cells.join('')}</div>
+    <p class="muted" style="margin-top:12px;font-size:.82rem">⭐ 100% &nbsp; ◐ 50–99% &nbsp; · poniżej 50%</p></section>`;
+}
+const actionButton = (action,label,id,extra = '') => `<button class="btn ${extra}" data-action="${action}" data-id="${escape(id)}">${label}</button>`;
+function renderManage() {
+  const heading = title('Zarządzaj','Ustaw zadania, harmonogram i nagrody.');
+  if (!unlocked) return heading + `<section class="card panel"><h2>🔒 Strefa rodzica</h2><p class="muted">Rozwiąż krótkie działanie, aby otworzyć ustawienia.</p>
+    <div class="toolbar"><button class="btn primary" data-action="unlock">Otwórz ustawienia</button></div></section>`;
+  return heading + `<div class="section-head"><h2>Listy zadań</h2><div class="toolbar">
+      <button class="btn primary" data-action="list">Dodaj listę</button><button class="btn" data-action="lock">Zablokuj ustawienia</button></div></div>
+    <div class="editor-grid">${currentLists().map(group => `<section class="card panel"><div class="section-head">
+      <div><h3>${escape(group.emoji)} ${escape(group.name)}</h3><small class="muted">${group.days === null ? 'Codziennie' : group.days.map(i => weekdays[i]).join(', ')}</small></div>
+      <div class="toolbar">${actionButton('list','Edytuj listę',group.id)}${actionButton('delete-list','Usuń listę',group.id,'danger')}</div></div>
+      ${group.tasks.map((task,i) => `<div class="edit-row"><span class="edit-label">${escape(task.emoji)} <strong>${escape(task.name)}</strong> · ${task.points} pkt
+      ${task.date ? `<br><small class="muted">Tylko ${dateText(task.date)}</small>` : ''}</span>
+      <button class="square" data-action="up" data-id="${escape(task.id)}" data-focus="up-${escape(task.id)}" aria-label="Przesuń wyżej: ${escape(task.name)}" ${i===0 ? 'disabled' : ''}>↑</button>
+      <button class="square" data-action="down" data-id="${escape(task.id)}" data-focus="down-${escape(task.id)}" aria-label="Przesuń niżej: ${escape(task.name)}" ${i===group.tasks.length-1 ? 'disabled' : ''}>↓</button>
+      ${actionButton('task','Edytuj',task.id)}${actionButton('delete-task','Usuń',task.id,'danger')}</div>`).join('')}
+      <div class="toolbar">${actionButton('new-task','Dodaj zadanie',group.id)}${actionButton('one-off','Dodaj jednorazowe',group.id)}</div></section>`).join('')}</div>
+    <section class="card panel"><h2>Nagrody</h2>
+      ${state.rewards.map(reward => `<div class="edit-row"><span class="edit-label">${escape(reward.emoji)} <strong>${escape(reward.name)}</strong> · ${reward.cost} pkt</span>
+      ${actionButton('reward','Edytuj',reward.id)}${actionButton('delete-reward','Usuń',reward.id,'danger')}</div>`).join('')}
+      <div class="toolbar"><button class="btn" data-action="reward">Dodaj nagrodę</button></div></section>
+    <section class="card panel"><h2>Kopia zapasowa</h2><p class="muted">Przenieś zadania, punkty i historię na inne urządzenie.</p>
+      <div class="toolbar"><button class="btn" data-action="export">Eksportuj JSON</button><button class="btn" data-action="import">Importuj JSON</button></div></section>`;
+}
+
+// Dialogi współdzielą walidację pól, obsługę klawiatury i komunikaty błędów.
+function openForm(heading, fields, callback, label = 'Zapisz', setup) {
+  dialog.innerHTML = `<form><h2 id="dialog-title">${heading}</h2>${fields}<p class="form-error" role="alert"></p>
+    <div class="toolbar"><button type="button" class="btn" data-close>Anuluj</button><button class="btn primary" type="submit">${label}</button></div></form>`;
+  const form = dialog.querySelector('form');
+  const error = dialog.querySelector('.form-error');
+  form.querySelector('[data-close]').onclick = () => dialog.close();
+  setup?.(form);
+  form.onsubmit = async event => {
+    event.preventDefault();
+    const submit = form.querySelector('[type=submit]');
+    submit.disabled = true;
+    error.textContent = '';
+    try {
+      const succeeded = await callback(new FormData(form));
+      if (succeeded !== false && dialog.open && dialog.contains(form)) dialog.close();
+      if (succeeded === false) error.textContent = 'Nie udało się zapisać zmian.';
+    } catch (err) {
+      error.textContent = err.message;
+    } finally {
+      submit.disabled = false;
+    }
+  };
+  if (!dialog.open) dialog.showModal();
+}
+const field = (label,name,value = '',options = '') => `<label class="field">${label}<input name="${name}" value="${escape(value)}" ${options}></label>`;
+const nameField = value => field('Nazwa','name',value,'required maxlength="100"');
+const emojiField = value => field('Ikona emoji','emoji',value,'required maxlength="24" list="emoji-options"') +
+  `<datalist id="emoji-options">${['⭐','☀️','🌙','🏡','🎒','🪥','📚','🎨','🚲','🏀','🍎','🎮','🎁','🎵','🛏️','🧹'].map(emoji => `<option value="${emoji}"></option>`).join('')}</datalist>`;
+function itemFields(form) {
+  const name = form.get('name').trim();
+  const emoji = form.get('emoji').trim();
+  if (!name || !emoji) throw new Error('Wpisz nazwę i ikonę.');
+  return {name,emoji};
+}
+function confirmAction(heading,description,callback,label = 'Potwierdź') {
+  openForm(heading,`<p>${escape(description)}</p>`,callback,label);
+}
+function parentGate(heading, description, callback, label) {
+  const a = 13+Math.floor(Math.random()*16);
+  const b = 8+Math.floor(Math.random()*15);
+  openForm(heading,`<p>${escape(description)}</p>` +
+    field(`Sprawdzenie dla rodzica: ile to ${a} + ${b}?`,'answer','','type="number" inputmode="numeric" required autocomplete="off"'),
+    form => {
+      if (Number(form.get('answer')) !== a+b) throw new Error('Spróbuj jeszcze raz.');
+      return callback();
+    },label);
+}
+function listEditor(id) {
+  const group = currentLists().find(g => g.id === id);
+  openForm(group ? 'Edytuj listę' : 'Dodaj listę',
+    nameField(group?.name) + emojiField(group?.emoji ?? '⭐') +
+    `<label class="field">Harmonogram<select name="schedule"><option value="daily">Codziennie</option>
+      <option value="selected" ${group?.days ? 'selected' : ''}>Wybrane dni tygodnia</option></select></label>
+      <fieldset><legend>Dni tygodnia</legend><div class="week-options">
+      ${weekdays.map((day,i) => `<label><input type="checkbox" name="days" value="${i}" ${group?.days?.includes(i) ? 'checked' : ''}>${day}</label>`).join('')}</div></fieldset>`,
+    form => {
+      const fields = itemFields(form);
+      const days = form.get('schedule') === 'daily' ? null : form.getAll('days').map(Number);
+      if (days && !days.length) throw new Error('Wybierz co najmniej jeden dzień.');
+      return updateLists(lists => {
+        if (group) Object.assign(lists.find(g => g.id === id),fields,{days});
+        else lists.push({id:uid(),...fields,days,tasks:[]});
+      });
+    },'Zapisz',form => {
+      const schedule = form.elements.schedule;
+      const weekdaysField = form.querySelector('fieldset');
+      const update = () => { weekdaysField.hidden = weekdaysField.disabled = schedule.value === 'daily'; };
+      schedule.onchange = update;
+      update();
+    });
+}
+function taskEditor(group, task, oneOff) {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate()+1);
+  openForm(task ? 'Edytuj zadanie' : oneOff ? 'Dodaj zadanie jednorazowe' : 'Dodaj zadanie',
+    nameField(task?.name) + emojiField(task?.emoji ?? '⭐') +
+    field('Punkty','points',task?.points ?? 10,'required type="number" min="5" max="30" step="1" inputmode="numeric"') +
+    field('Data zadania jednorazowego (opcjonalnie)','date',task?.date ?? (oneOff ? dateKey(tomorrow) : ''),'type="date"'),
+    form => {
+      const date = form.get('date');
+      if (oneOff && !date) throw new Error('Wybierz datę zadania jednorazowego.');
+      if (date && (!validDay(date) || (date !== task?.date && date < dateKey()))) throw new Error('Wybierz dzisiejszą lub przyszłą datę.');
+      const fields = {...itemFields(form),points:Number(form.get('points')),date};
+      return updateLists(lists => {
+        const tasks = lists.find(g => g.id === group.id).tasks;
+        if (task) Object.assign(tasks.find(t => t.id === task.id),fields);
+        else tasks.push({id:uid(),...fields});
+      });
+    });
+}
+function rewardEditor(id) {
+  const reward = state.rewards.find(r => r.id === id);
+  openForm(reward ? 'Edytuj nagrodę' : 'Dodaj nagrodę',
+    nameField(reward?.name) + emojiField(reward?.emoji ?? '🎁') +
+    field('Koszt w punktach','cost',reward?.cost ?? 150,'required type="number" min="1" max="999999" step="1" inputmode="numeric"'),
+    form => {
+      const next = clone(state);
+      const fields = {...itemFields(form),cost:Number(form.get('cost'))};
+      if (reward) Object.assign(next.rewards.find(r => r.id === id),fields);
+      else next.rewards.push({id:uid(),...fields});
+      return updateState(next);
+    });
+}
+function redeem(id) {
+  const reward = state.rewards.find(r => r.id === id);
+  if (!reward || balance() < reward.cost) return;
+  parentGate('Odebrać nagrodę?',`${reward.emoji} ${reward.name}\nKoszt: ${reward.cost} pkt`, () => {
+    const current = state.rewards.find(r => r.id === id);
+    if (!current || current.cost !== reward.cost || balance() < current.cost) throw new Error('Sprawdź ponownie nagrodę i dostępne punkty.');
+    const next = clone(state);
+    next.redemptions.push({...current,date:dateKey()});
+    if (!updateState(next)) return false;
+    celebrate(true);
+    announce('🎁 Nagroda odebrana!');
+    return true;
+  },'Odbierz nagrodę');
+}
+function exportBackup() {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `PunktoLandia-${dateKey()}.json`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+}
+function importBackup() {
+  openForm('Importuj kopię zapasową',`<p>Wczytanie kopii zastąpi dane zapisane na tym urządzeniu.</p>
+    <label class="field">Plik JSON<input type="file" name="backup" accept=".json,application/json" required></label>`,
+    async form => {
+      const file = form.get('backup');
+      let data;
+      try { data = JSON.parse(await file.text()); }
+      catch { throw new Error('Nie udało się odczytać pliku JSON.'); }
+      if (!dialog.open || !unlocked || tab !== 'manage') return false;
+      if (!updateState(validate(data))) return false;
+      announce('Kopia zapasowa została wczytana.');
+      return true;
+    },'Wczytaj i zastąp dane');
+}
+
+let audio;
+function playSound(fanfare = false) {
+  if (state.muted) return;
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return;
+  try {
+    audio ??= new Audio();
+    if (audio.state !== 'running') audio.resume().catch(() => {});
+    const start = audio.currentTime;
+    const notes = fanfare ? [523.25,659.25,783.99,1046.50] : [784,1174.66];
+    notes.forEach((frequency,i) => {
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+      const at = start+i*(fanfare ? .13 : .075);
+      oscillator.type = 'sine';
+      oscillator.frequency.value = frequency;
+      gain.gain.setValueAtTime(.001,at);
+      gain.gain.exponentialRampToValueAtTime(.17,at+.018);
+      gain.gain.exponentialRampToValueAtTime(.001,at+.24);
+      oscillator.connect(gain).connect(audio.destination);
+      oscillator.start(at);
+      oscillator.stop(at+.25);
+    });
+  } catch { /* Dźwięk nie wpływa na zapis zadania. */ }
+}
+let burstTimer;
+function celebrate(bonus) {
+  playSound(bonus);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors = ['#f8ca56','#8356e3','#ec79a4','#42ba8c','#6bbbd8'];
+  const container = $('#confetti');
+  const fragments = document.createDocumentFragment();
+  for (let i=0; i<(bonus ? 35 : 12); i++) {
+    const particle = document.createElement('span');
+    particle.className = 'particle';
+    particle.style.background = colors[i%colors.length];
+    particle.style.setProperty('--x',`${(Math.random()-.5)*Math.min(innerWidth,650)}px`);
+    particle.style.setProperty('--y',`${(Math.random()-.38)*375}px`);
+    particle.style.setProperty('--r',`${Math.random()*630-315}deg`);
+    fragments.append(particle);
+  }
+  container.replaceChildren(fragments);
+  clearTimeout(burstTimer);
+  burstTimer = setTimeout(() => container.replaceChildren(),900);
+}
+function toggleTask(id) {
+  if (activeDate > dateKey()) return;
+  const day = clone(getDay(activeDate));
+  const task = day.groups.flatMap(g => g.tasks).find(t => t.id === id);
+  if (!task) return;
+  const before = stats(day);
+  const removed = day.done.includes(id);
+  day.done = removed ? day.done.filter(value => value !== id) : [...day.done,id];
+  const after = stats(day);
+  const next = {...state,days:{...state.days,[activeDate]:day}};
+  if (!updateState(next,id)) return;
+  if (removed) {
+    announce(`Cofnięto ${before.points-after.points} pkt${before.bonus > after.bonus ? ' wraz z premią' : ''}.`);
+    return;
+  }
+  const bonus = after.bonus-before.bonus;
+  celebrate(bonus > 0);
+  announce(bonus ? `🎉 ${after.full ? 'Idealny dzień!' : 'Brawo, połowa zadań!'} +${bonus} pkt premii` : `✨ +${task.points} pkt do skarbonki!`);
+}
+
+function updateState(next, focusKey) {
+  if (!commit(next)) return false;
+  render(focusKey);
+  return true;
+}
+function updateLists(change, focusKey) {
+  if (!editLists(change)) return false;
+  render(focusKey);
+  return true;
+}
+function switchTab(next) {
+  if (next === 'today') activeDate = dateKey();
+  if (next !== 'manage') unlocked = false;
+  tab = next;
+  render();
+  window.scrollTo(0,0);
+}
+document.querySelector('.nav').addEventListener('click',event => {
+  const button = event.target.closest('[data-tab]');
+  if (button) switchTab(button.dataset.tab);
+});
+$('#sound').addEventListener('click',() => {
+  if (commit({...state,muted:!state.muted})) {
+    updateHeader();
+    playSound();
+  }
+});
+view.addEventListener('click',event => {
+  const button = event.target.closest('[data-action]');
+  if (!button || button.disabled) return;
+  const {action,id} = button.dataset;
+  switch (action) {
+    case 'toggle': return toggleTask(id);
+    case 'go-today': return switchTab('today');
+    case 'redeem': return redeem(id);
+    case 'open-day':
+      activeDate = id;
+      tab = 'today';
+      render();
+      return window.scrollTo(0,0);
+    case 'previous':
+    case 'next':
+      month.setMonth(month.getMonth()+(action === 'next' ? 1 : -1));
+      return render(action);
+    case 'unlock':
+      return parentGate('Strefa rodzica','Otwórz ustawienia list i nagród.',() => {
+        unlocked = true;
+        render();
+      },'Otwórz');
+  }
+  if (!unlocked || tab !== 'manage') return;
+  const groups = currentLists();
+  const group = groups.find(g => g.id === id || g.tasks.some(t => t.id === id));
+  const task = group?.tasks.find(t => t.id === id);
+  switch (action) {
+    case 'lock': unlocked = false; return render();
+    case 'list': return listEditor(id);
+    case 'reward': return rewardEditor(id);
+    case 'new-task': return taskEditor(group,null,false);
+    case 'one-off': return taskEditor(group,null,true);
+    case 'task': return taskEditor(group,task,false);
+    case 'delete-list':
+      return confirmAction('Usunąć listę?',group.name,() => updateLists(lists => lists.splice(lists.findIndex(g => g.id === id),1)),'Usuń listę');
+    case 'delete-task':
+      return confirmAction('Usunąć zadanie?',task.name,() => updateLists(lists => {
+        const tasks = lists.find(g => g.id === group.id).tasks;
+        tasks.splice(tasks.findIndex(t => t.id === id),1);
+      }),'Usuń zadanie');
+    case 'delete-reward':
+      return confirmAction('Usunąć nagrodę?',state.rewards.find(r => r.id === id).name,
+        () => updateState({...state,rewards:state.rewards.filter(r => r.id !== id)}),'Usuń nagrodę');
+    case 'up':
+    case 'down':
+      return updateLists(lists => {
+        const tasks = lists.find(g => g.id === group.id).tasks;
+        const from = tasks.findIndex(t => t.id === id);
+        const to = from+(action === 'up' ? -1 : 1);
+        [tasks[from],tasks[to]] = [tasks[to],tasks[from]];
+      },`${action}-${id}`);
+    case 'export': return exportBackup();
+    case 'import': return importBackup();
+  }
+});
+
+// Po północy otwarty ekran „Dziś” podąża za lokalną datą.
+let observedToday = dateKey();
+function refreshDate() {
+  const day = dateKey();
+  if (day === observedToday) return;
+  if (activeDate === observedToday) activeDate = day;
+  observedToday = day;
+  render();
+}
+setInterval(refreshDate,15000);
+document.addEventListener('visibilitychange',() => { if (!document.hidden) refreshDate(); });
+window.addEventListener('storage',event => {
+  if (event.key === KEY || event.key === null) {
+    if (dialog.open) dialog.close();
+    storageIssue = '';
+    state = load();
+    render();
+  }
+});
+
+function star(ctx,x,y,r,color,angle = 0) {
+  ctx.beginPath();
+  for (let i=0; i<10; i++) {
+    const a = angle-Math.PI/2+i*Math.PI/5;
+    const length = i%2 ? r*.49 : r;
+    const px = x+Math.cos(a)*length, py = y+Math.sin(a)*length;
+    if (i) ctx.lineTo(px,py);
+    else ctx.moveTo(px,py);
+  }
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function drawHero() {
+  const ctx = $('.hero-art').getContext('2d');
+  if (!ctx) return;
+  const radial = ctx.createRadialGradient(295,158,18,295,158,195);
+  radial.addColorStop(0,'#6845a4');
+  radial.addColorStop(1,'#2b1d5300');
+  ctx.fillStyle = radial;
+  ctx.fillRect(0,0,470,300);
+  ctx.save();
+  ctx.translate(297,157);
+  ctx.rotate(-.19);
+  [1,.84].forEach(scale => {
+    ctx.beginPath();
+    ctx.ellipse(0,0,154*scale,62*scale,0,0,Math.PI*2);
+    ctx.strokeStyle = '#ae8df04d';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  });
+  ctx.restore();
+  star(ctx,292,157,77,'#160e3b90',.16);
+  star(ctx,287,143,77,'#ffc95c',.16);
+  star(ctx,285,137,65,'#ffe188',.16);
+  ctx.fillStyle = '#654329';
+  for (const x of [270,304]) {
+    ctx.beginPath(); ctx.ellipse(x,139,4,6,0,0,Math.PI*2); ctx.fill();
+  }
+  ctx.beginPath(); ctx.arc(287,148,9,0,Math.PI); ctx.strokeStyle = '#654329'; ctx.lineWidth = 3; ctx.stroke();
+  for (const [x,y,r,c] of [[152,77,16,'#c29dff'],[390,63,20,'#f9d171'],[402,208,23,'#bb99ff'],[185,225,12,'#f9d171'],[235,53,9,'#a57af2'],[342,231,8,'#f09cbf'],[442,124,10,'#f09cbf'],[136,190,7,'#80d8bb']]) star(ctx,x,y,r,c,.17);
+}
+function attachManifest() {
+  const icons = [192,512].map(size => {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#35225e';
+    ctx.fillRect(0,0,size,size);
+    star(ctx,size/2,size*.52,size*.34,'#ffda75',.14);
+    star(ctx,size*.76,size*.22,size*.075,'#d7b8ff');
+    star(ctx,size*.23,size*.74,size*.06,'#a0e6ce');
+    return {src:canvas.toDataURL('image/png'),sizes:`${size}x${size}`,type:'image/png',purpose:'any'};
+  });
+  const addLink = (rel,href) => Object.assign(document.head.appendChild(document.createElement('link')),{rel,href});
+  addLink('icon',icons[0].src);
+  addLink('apple-touch-icon',icons[0].src);
+  const url = new URL(location.href);
+  url.hash = '';
+  url.search = '';
+  const manifest = {
+    id:url.href,name:'PunktoLandia',short_name:'PunktoLandia',lang:'pl',
+    start_url:url.href,scope:new URL('.',url).href,display:'standalone',
+    background_color:'#faf8f3',theme_color:'#faf8f3',icons
+  };
+  addLink('manifest','data:application/manifest+json,'+encodeURIComponent(JSON.stringify(manifest)));
+}
+render();
+attachManifest();
+</script>
+</body>
+</html>
