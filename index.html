@@ -30,7 +30,7 @@ progress::-moz-progress-bar{background:var(--purple);border-radius:20px}
 .balance small{display:block;font-size:10px;line-height:1;color:#68521e}
 .icon-btn,.square{min-width:44px;min-height:44px;border-radius:12px;background:white;border:1px solid var(--line);font-weight:800}
 main{padding-top:27px;padding-bottom:calc(113px + env(safe-area-inset-bottom))}
-.hero{position:relative;overflow:hidden;isolation:isolate;background:#2b1d53;color:#fff;border-radius:30px;padding:clamp(24px,5vw,45px);min-height:248px;display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 32%;gap:10px}
+.hero{position:relative;overflow:hidden;isolation:isolate;background:var(--hero,#2b1d53);color:#fff;border-radius:30px;padding:clamp(24px,5vw,45px);min-height:248px;display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 32%;gap:10px}
 .hero h1{font-size:clamp(2.05rem,6vw,4rem);font-weight:950;margin:8px 0 10px;letter-spacing:-.075em}
 .hero p{color:#e1d5ff;font-size:clamp(.94rem,2vw,1.08rem)}
 .overline{font-size:.75rem;font-weight:850;text-transform:uppercase;letter-spacing:.13em;color:#e1d5ff}
@@ -92,6 +92,57 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--purple)}
 @media(max-width:500px){.top .shell{gap:6px;min-height:65px}.brand{font-size:1.02rem;gap:5px}.brand-icon{height:27px;width:27px;font-size:16px}.top-progress{width:70px;min-width:45px}.top-progress span{font-size:.68rem}.balance{padding:6px;gap:4px}.balance small{font-size:9px}.top .icon-btn{min-width:35px;min-height:39px}.hero{min-height:205px;grid-template-columns:minmax(0,1fr) 18%;border-radius:23px}.hero-art{width:43%;opacity:.8}.milestone{padding:9px;gap:6px}.milestone i{font-size:1.1rem}.milestone strong{font-size:.85rem}.day{min-height:53px}}
 @media(max-width:350px){.top .shell{padding-inline:7px}.top-progress{width:45px}.top-progress span{font-size:.61rem}.day span{font-size:.63rem}}
 @media(prefers-reduced-motion:reduce){.particle{animation:none;display:none}}
+
+.top .shell{display:grid;grid-template-columns:auto 1fr auto auto auto}
+.profile-switch{display:flex;align-items:center;gap:5px;max-width:155px;min-height:44px;padding:5px 9px;border-radius:12px;background:#f0e9fc;border:2px solid var(--purple);font-weight:850}
+.profile-switch span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav .shell{grid-template-columns:repeat(5,minmax(0,1fr))}
+.dragging{outline:2px dashed var(--purple);opacity:.65}
+.drop-target{outline:2px solid var(--purple);box-shadow:inset 0 3px var(--purple)}
+.drop-target.drop-after{box-shadow:inset 0 -3px var(--purple)}
+.grip{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.pack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:15px}
+.pack-grid .panel{margin:0}.pack-grid .tasks{padding:0}
+.print-only{display:none}
+.goal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px;margin-top:13px}
+.goal-grid .panel{margin:0}.goal-grid progress{margin:8px 0}
+.goal-grid h2{font-size:1.18rem}.goal-grid .btn{margin-top:8px}
+.daily-tools{margin:14px 0}.day-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.badge{display:inline-block;border-radius:999px;background:#efe8fc;color:#472d78;padding:5px 10px;font-weight:750;font-size:.81rem}
+.deadline{display:block;margin-top:4px;color:var(--muted);font-size:.72rem;font-weight:650}
+.deadline[data-late=true]{color:#8c4923}
+.card-tools{padding:8px 11px;border-top:1px solid var(--line)}
+.card-tools .btn{font-size:.79rem;padding-inline:9px}
+.daily-task-row,.daily-list-tools{display:flex;align-items:center;gap:6px}
+.daily-task-row>.task{flex:1;min-width:0}
+.daily-task-row>.grip,.daily-list-tools>.grip{flex:none}
+.point-entry{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;overflow-wrap:anywhere}
+.point-entry strong:last-child{white-space:nowrap}.point-positive{color:#176047}.point-negative{color:#9b2440}
+.backup-note{margin:12px 0 0;font-size:.83rem}
+html.night{--paper:#eae3f0;--white:#f7eff7;--ink:#31283d;--muted:#5d506b;--line:#dfd2e8}
+.night .top,.night .nav,.night dialog{background:var(--paper)}
+.night .hero{background:#382d4a}.night .hero-art{opacity:.72}
+.night .milestone{background:#e9dff1}.night .milestone:nth-child(2){background:#eee0ce}
+.night .card-head{background:#eae1f2}.night .balance{background:#eee0ce}
+.night .square,.night .icon-btn{background:#f5edf7}
+.night progress::-webkit-progress-value{background:#8267a5}.night progress::-moz-progress-bar{background:#8267a5}
+.night .primary{background:#654c84}
+@media(max-width:580px){
+ .top .shell{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:5px 7px;padding-block:6px}
+ .brand{grid-area:1/1/2/4}.profile-switch{grid-area:1/4/2/5;max-width:145px;font-size:.83rem}
+ .top-progress{grid-area:2/1/3/3;width:100%;min-width:0}.top-progress span{text-align:left}
+ .balance{grid-area:2/3/3/4;justify-self:end}.top .icon-btn{grid-area:2/4/3/5;justify-self:end;min-width:44px;min-height:44px}
+ .nav .shell{padding-inline:max(5px,env(safe-area-inset-left)) max(5px,env(safe-area-inset-right));gap:2px}
+ .nav button{font-size:.68rem;padding-inline:1px}
+}
+@page{size:A4;margin:16mm}
+@media print{
+ body{background:#fff;color:#18202a}.top,.nav,dialog,.notice,.confetti,main>*{display:none!important}
+ main{padding:0!important;max-width:none!important}
+ main>.print-only{display:block!important}
+ .print-only section{break-inside:avoid;margin:0 0 16px;padding:12px;border:1px solid #bfc4ce;border-radius:8px}
+ .print-only h1,.print-only h2{margin:0 0 8px}.print-only ul{margin:0;padding:0;list-style:none}.print-only li{padding:4px 0}
+}
 </style>
 </head>
 <body>
@@ -101,6 +152,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--purple)}
     <div class="top-progress"><span id="top-percent">Dziś 0%</span><progress id="top-progress" max="100" value="0" aria-label="Postęp dzisiaj"></progress></div>
     <div class="balance"><span aria-hidden="true">🪙</span><span><small>Skarbonka</small><span id="wallet">0 pkt</span></span></div>
     <button class="icon-btn" id="sound" type="button" aria-label="Wycisz dźwięki" aria-pressed="false">🔊</button>
+    <button class="profile-switch" id="profile-switch" type="button" aria-haspopup="dialog"></button>
   </div>
 </header>
 <main id="view" class="shell"></main>
@@ -108,6 +160,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--purple)}
   <button data-tab="today"><b aria-hidden="true">🏡</b>Dziś</button>
   <button data-tab="rewards"><b aria-hidden="true">🎁</b>Nagrody</button>
   <button data-tab="calendar"><b aria-hidden="true">🗓️</b>Kalendarz</button>
+  <button data-tab="packing"><b aria-hidden="true">🎒</b>Checklista</button>
   <button data-tab="manage"><b aria-hidden="true">⚙️</b>Zarządzaj</button>
 </div></nav>
 <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
@@ -115,7 +168,18 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--purple)}
 <div id="confetti" class="confetti" aria-hidden="true"></div>
 <script>
 'use strict';
-const KEY = 'punktolandia.v1';
+const KEY = 'punktolandia.v1'; // Stały klucz zachowuje dane podczas aktualizacji.
+const APP_SCHEMA_VERSION = 3;
+const ALL = 'all';
+const INHERIT = 'inherit';
+const TEAM = 'team';
+const themes = {
+  space:{name:'Kosmos',icon:'🚀',accent:'#6342c6',hero:'#2b1d53'},
+  forest:{name:'Leśna Przygoda',icon:'🌿',accent:'#237153',hero:'#164733'},
+  ocean:{name:'Podwodny Świat',icon:'🐬',accent:'#126782',hero:'#133f59'},
+  garden:{name:'Słoneczny Ogród',icon:'🌻',accent:'#a24d18',hero:'#663719'}
+};
+const colors = {'#6342c6':'Fioletowy','#237153':'Zielony','#126782':'Niebieski','#a24d18':'Pomarańczowy','#a43f72':'Różowy'};
 const weekdays = ['Pn','Wt','Śr','Cz','Pt','Sb','Nd'];
 const tints = ['#fff0c2','#dcf5ea','#ede3ff','#ffe5ed'];
 const $ = selector => document.querySelector(selector);
@@ -133,14 +197,19 @@ function calendarDate(year, month, day) {
 }
 const validDay = key => typeof key === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(key) && dateKey(parseDay(key)) === key;
 const dateText = (key, options = {dateStyle:'long'}) => new Intl.DateTimeFormat('pl-PL',options).format(parseDay(key));
+function offsetDay(key,days) {
+  const date = parseDay(key);
+  date.setDate(date.getDate()+days);
+  return dateKey(date);
+}
 const makeTask = ([emoji,name,points]) => ({id:uid(),emoji,name,points,date:''});
 const makeList = (name, emoji, tasks) => ({id:uid(),name,emoji,days:null,tasks:tasks.map(makeTask)});
 function initialState() {
   const lists = [
     makeList('Rano','☀️',[
-      ['⏰','Pobudka na czas',10],['🚽','Toaleta',5],['🪥','Mycie zębów',10],
-      ['👕','Ubranie się',10],['🪮','Uczesanie się',5],['🛏️','Posłanie łóżka',15],
-      ['🥣','Zjedzenie śniadania na czas',15],['🎒','Zebranie plecaka',15],['🏫','Zebranie się do wyjścia do szkoły',10]
+      ['⏰','Pobudka na czas',10],['👕','Ubranie się',10],['🛏️','Posłanie łóżka',15],
+      ['🎒','Zebranie plecaka',15],['🚽','Toaleta',5],['🪥','Mycie zębów',10],['🪮','Uczesanie się',5],
+      ['🥣','Zjedzenie śniadania na czas',15],['🏫','Zebranie się do wyjścia do szkoły',10]
     ]),
     makeList('Popołudnie','🌤️',[
       ['🍲','Zjedzenie obiadu po szkole',15],['📚','Odrobienie zadań domowych',30],
@@ -148,8 +217,8 @@ function initialState() {
     ]),
     makeList('Wieczór','🌙',[
       ['🧹','Porządkowanie pokoju',25],['✏️','Porządkowanie biurka',20],
-      ['🍽️','Zjedzenie kolacji najpóźniej do 20:00',15],['🛁','Umycie się przed spaniem',15],
-      ['🧦','Szykowanie się do spania',10],['💤','Być w łóżku do godz. 21:00',20]
+      ['🍽️','Zjedzenie kolacji najpóźniej do 20:00',15],['🧦','Szykowanie się do spania',10],
+      ['🛁','Umycie się przed spaniem',15],['💤','Być w łóżku do godz. 21:00',20]
     ])
   ];
   const rewards = [
@@ -161,7 +230,7 @@ function initialState() {
 }
 
 // Import i odczyt używają tej samej walidacji, zanim dane trafią do aplikacji.
-function validate(data) {
+function validateLedger(data) {
   const str = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
   const item = v => v && str(v.id,100) && str(v.name,100) && str(v.emoji,24);
   const unique = values => new Set(values).size === values.length;
@@ -186,38 +255,199 @@ function validate(data) {
   }
   return data;
 }
+
+function defaultPacking() {
+  return [
+    ['🏊','Basen',['Czepek','Okularki','Strój kąpielowy','Ręcznik','Klapki','Suszarka','Mydło i szampon']],
+    ['🎾','Tenis',['Strój sportowy','Rakietki']],
+    ['🤸','Gimnastyka',['Strój sportowy','Ciężarki']],
+    ['🎹','Pianino',['Nuty']]
+  ].map(([emoji,name,items]) => ({id:uid(),emoji,name,items:items.map(name => ({id:uid(),name}))}));
+}
+function makeProfile(name,theme,id = uid()) {
+  return {id,name,theme,color:themes[theme].accent};
+}
+function migrate(legacy) {
+  validateLedger(legacy);
+  const profiles = [makeProfile('Starsze dziecko','space'),makeProfile('Młodsze dziecko','forest'),makeProfile('Razem','garden',TEAM)];
+  const wallets = Object.fromEntries(profiles.map(p => [p.id,{days:{},redemptions:[],packed:{}}]));
+  const active = profiles[0].id;
+  wallets[active].days = legacy.days;
+  wallets[active].redemptions = legacy.redemptions;
+  const schedule = legacy.schedule.map(version => ({...version,lists:version.lists.map(group => ({
+    ...group,audience:ALL,tasks:group.tasks.map(task => ({...task,audience:INHERIT}))
+  }))}));
+  const shared = makeList('Razem','🤝',[
+    ['🧹','Posprzątajcie razem po zabawie',25],['🍽️','Przygotujcie razem stół',20],['🎲','Zagrajcie razem w grę',15]
+  ]);
+  shared.audience = TEAM;
+  shared.tasks.forEach(task => { task.audience = INHERIT; });
+  schedule.forEach(version => version.lists.push(shared));
+  const rewards = legacy.rewards.map(reward => ({...reward,audience:ALL}));
+  rewards.push({id:uid(),emoji:'🍕',name:'Wspólna pizza lub wyjście rodzinne',cost:500,audience:TEAM});
+  return {version:2,profiles,wallets,active,schedule,rewards,packing:defaultPacking(),muted:legacy.muted};
+}
+const defaultDeadlines = new Map([
+  ['Pobudka na czas','07:00'],
+  ['Zjedzenie kolacji najpóźniej do 20:00','20:00'],
+  ['Być w łóżku do godz. 21:00','21:00']
+]);
+const defaultDeadline = name => defaultDeadlines.get(name) ?? '';
+const eventFor = (day,label,delta,source = '',date = dateKey()) => ({day,label,delta,source,date});
+const newWallet = () => ({days:{},redemptions:[],packed:{},events:[],goal:null,rescues:[]});
+function migrateV2(data) {
+  const next = clone(data);
+  const dates = [dateKey()];
+  for (const ledger of Object.values(next.wallets)) {
+    Object.assign(ledger,{events:[],goal:null,rescues:[]});
+    for (const [key,day] of Object.entries(ledger.days)) {
+      dates.push(key);
+      const result = stats(day);
+      for (const task of completedTasks(day)) ledger.events.push(eventFor(key,task.name,task.points,'',key));
+      if (result.half) ledger.events.push(eventFor(key,'Bonus 50% dnia',30,'',key));
+      if (result.full) ledger.events.push(eventFor(key,'Bonus 100% dnia',70,'',key));
+    }
+    for (const reward of ledger.redemptions) {
+      dates.push(reward.date);
+      ledger.events.push(eventFor(reward.date,reward.name,-reward.cost,'',reward.date));
+    }
+    ledger.events.sort((a,b) => a.date.localeCompare(b.date));
+  }
+  for (const version of next.schedule) {
+    for (const task of version.lists.flatMap(group => group.tasks)) {
+      task.deadline = defaultDeadline(task.name);
+      task.teamPoints = 0;
+    }
+  }
+  next.wallets[TEAM].goal = next.rewards.find(reward => reward.audience === TEAM)?.id ?? null;
+  return {...next,version:APP_SCHEMA_VERSION,night:'auto',backup:{since:dates.sort()[0],last:null}};
+}
+function upgrade(data) {
+  if (data?.version === 1) data = migrate(data);
+  if (data?.version === 2) {
+    validateState(data,2);
+    data = migrateV2(data);
+  }
+  return validateState(data,APP_SCHEMA_VERSION);
+}
+function validateState(data,version) {
+  const fail = () => { throw new Error('Ten plik nie jest poprawną kopią PunktoLandii.'); };
+  const record = value => value && Object.prototype.toString.call(value) === '[object Object]';
+  const string = (value,max) => typeof value === 'string' && value.trim() && value.length <= max;
+  const id = value => typeof value === 'string' && /^[A-Za-z0-9_-]{1,100}$/.test(value) && !Object.hasOwn(Object.prototype,value);
+  if (data?.version !== version || !Array.isArray(data.profiles) || !record(data.wallets) ||
+    !data.profiles.every(p => p && id(p.id) && p.id !== ALL && p.id !== INHERIT && string(p.name,32) && Object.hasOwn(themes,p.theme) && Object.hasOwn(colors,p.color))) fail();
+  const ids = new Set(data.profiles.map(p => p.id));
+  if (ids.size < 2 || ids.size !== data.profiles.length || !ids.has(TEAM) || !ids.has(data.active) ||
+    Object.keys(data.wallets).length !== ids.size) fail();
+  for (const profile of data.profiles) {
+    const wallet = data.wallets[profile.id];
+    if (!record(wallet) || !record(wallet.packed)) fail();
+    validateLedger({...data,version:1,days:wallet.days,redemptions:wallet.redemptions});
+  }
+  const audience = value => value === ALL || ids.has(value);
+  if (!data.schedule.every(version => version.lists.every(group =>
+    audience(group.audience) && group.tasks.every(task => task.audience === INHERIT || audience(task.audience)))) ||
+    !data.rewards.every(reward => audience(reward.audience)) || !Array.isArray(data.packing) ||
+    !data.packing.every(list => list && id(list.id) && string(list.name,100) && string(list.emoji,24) &&
+      Array.isArray(list.items) && list.items.every(item => item && id(item.id) && string(item.name,100)) &&
+      new Set(list.items.map(item => item.id)).size === list.items.length) ||
+    new Set(data.packing.map(list => list.id)).size !== data.packing.length) fail();
+  if (version >= 3) {
+    const time = value => typeof value === 'string' && /^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(value);
+    const taskMeta = task => (task.deadline === undefined || task.deadline === '' || time(task.deadline)) &&
+      (task.teamPoints === undefined || Number.isInteger(task.teamPoints) && task.teamPoints >= 0 && task.teamPoints <= 30);
+    if (!['auto','on','off'].includes(data.night) || !data.backup || !validDay(data.backup.since) ||
+      !(data.backup.last === null || validDay(data.backup.last)) ||
+      !data.schedule.every(v => v.lists.every(g => g.tasks.every(taskMeta)))) fail();
+    for (const ledger of Object.values(data.wallets)) {
+      if (!(ledger.goal === null || data.rewards.some(r => r.id === ledger.goal)) ||
+        !Array.isArray(ledger.rescues) || !ledger.rescues.every(validDay) ||
+        new Set(ledger.rescues).size !== ledger.rescues.length ||
+        !Object.values(ledger.days).every(day => day.groups.every(g => g.tasks.every(taskMeta))) ||
+        !Array.isArray(ledger.events) || !ledger.events.every(e => e && validDay(e.day) && validDay(e.date) &&
+          string(e.label,100) && Number.isSafeInteger(e.delta) && e.delta !== 0 &&
+          (e.source === '' || ids.has(e.source)))) fail();
+    }
+  }
+  for (const wallet of Object.values(data.wallets)) {
+    for (const [listId,done] of Object.entries(wallet.packed)) {
+      const list = data.packing.find(item => item.id === listId);
+      if (!list || !Array.isArray(done) || new Set(done).size !== done.length ||
+        !done.every(itemId => list.items.some(item => item.id === itemId))) fail();
+    }
+  }
+  return data;
+}
 let storageIssue = '';
+let savedRaw;
+let recoverOnly = false;
 function load() {
+  recoverOnly = false;
   try {
     const raw = localStorage.getItem(KEY);
-    return raw === null ? initialState() : validate(JSON.parse(raw));
+    savedRaw = raw;
+    if (raw === null) return upgrade(initialState());
+    const parsed = JSON.parse(raw);
+    const data = upgrade(parsed);
+    if (data !== parsed) {
+      try {
+        const encoded = JSON.stringify(data);
+        localStorage.setItem(KEY,encoded);
+        savedRaw = encoded;
+      }
+      catch { storageIssue = 'Nie udało się zapisać aktualizacji. Wyeksportuj kopię danych.'; }
+    }
+    return data;
   } catch {
+    recoverOnly = true;
     storageIssue = 'Nie udało się odczytać zapisanych danych. Możesz przywrócić kopię w zakładce Zarządzaj.';
-    return initialState();
+    return upgrade(initialState());
   }
 }
 let state = load();
-function commit(next) {
+const profile = () => state.profiles.find(p => p.id === state.active);
+const wallet = (data = state, id = data.active) => data.wallets[id];
+const matches = (audience, id) => audience === id || (audience === ALL && id !== TEAM);
+function commit(next, restoring = false) {
+  if (recoverOnly && !restoring) {
+    announce('Zapis jest wstrzymany. Przywróć kopię zapasową w ustawieniach.');
+    return false;
+  }
   try {
-    localStorage.setItem(KEY,JSON.stringify(next));
+    const raw = localStorage.getItem(KEY);
+    if (raw !== savedRaw) {
+      state = load();
+      render();
+      announce('Dane zmieniły się w innej karcie. Spróbuj ponownie.');
+      return false;
+    }
+    const encoded = JSON.stringify(next);
+    localStorage.setItem(KEY,encoded);
+    savedRaw = encoded;
   } catch {
     announce('Nie udało się zapisać zmian na tym urządzeniu.');
     return false;
   }
   state = next;
   storageIssue = '';
+  recoverOnly = false;
   return true;
 }
 const currentLists = (data = state) => data.schedule[data.schedule.length-1].lists;
-function scheduledGroups(key, data = state) {
+function scheduledGroups(key, data = state, id = data.active) {
   const version = [...data.schedule].reverse().find(v => v.date <= key);
   const weekday = (parseDay(key).getDay()+6)%7;
-  return version.lists.map(({id,name,emoji,days,tasks},index) => ({
-    id,name,emoji,tint:index%tints.length,
-    tasks:tasks.filter(task => task.date ? task.date === key : days === null || days.includes(weekday))
+  return version.lists.map(({id:groupId,name,emoji,days,tasks,audience},index) => ({
+    id:groupId,name,emoji,tint:index%tints.length,
+    tasks:tasks.filter(task => {
+      // Zadanie może dziedziczyć przypisanie listy lub mieć własne.
+      const target = task.audience === INHERIT ? audience : task.audience;
+      return matches(target,id) && (task.date ? task.date === key : days === null || days.includes(weekday));
+    })
   })).filter(group => group.tasks.length);
 }
-const getDay = key => state.days[key] ?? {groups:scheduledGroups(key),done:[]};
+const getDay = key => wallet().days[key] ?? {groups:scheduledGroups(key),done:[]};
 
 // Premie wynikają ze stanu dnia. Cofnięcie zadania automatycznie koryguje saldo.
 function stats({groups,done}) {
@@ -231,9 +461,42 @@ function stats({groups,done}) {
   const points = tasks.reduce((sum,t) => sum + (selected.has(t.id) ? t.points : 0),bonus);
   return {count,total,half,full,bonus,points,percent:total ? Math.floor(count*100/total) : 0};
 }
-function balance(data = state) {
-  const earned = Object.values(data.days).reduce((sum,day) => sum + stats(day).points,0);
-  return earned - data.redemptions.reduce((sum,reward) => sum + reward.cost,0);
+function completedTasks(day) {
+  const done = new Set(day?.done ?? []);
+  return (day?.groups ?? []).flatMap(group => group.tasks).filter(task => done.has(task.id));
+}
+function teamCredits(data,key) {
+  return data.profiles.filter(p => p.id !== TEAM).reduce((sum,p) => {
+    const days = wallet(data,p.id).days;
+    const selected = key ? [days[key]] : Object.values(days);
+    return sum + selected.flatMap(completedTasks).reduce((total,task) => total+(task.teamPoints ?? 0),0);
+  },0);
+}
+function balance(data = state,id = data.active) {
+  const ledger = wallet(data,id);
+  const earned = Object.values(ledger.days).reduce((sum,day) => sum + stats(day).points,0);
+  return earned + (id === TEAM ? teamCredits(data) : 0) - ledger.redemptions.reduce((sum,reward) => sum + reward.cost,0);
+}
+
+// Wyciąg i odhaczenia zapisujemy razem. Wkład do „Razem” ma osobny wpis.
+function recordDayChange(next,id,key,before,after) {
+  const events = wallet(next,id).events;
+  const previous = new Map(completedTasks(before).map(task => [task.id,task]));
+  const current = new Map(completedTasks(after).map(task => [task.id,task]));
+  for (const taskId of new Set([...previous.keys(),...current.keys()])) {
+    const oldTask = previous.get(taskId);
+    const task = current.get(taskId);
+    const name = (task ?? oldTask).name;
+    const delta = (task?.points ?? 0)-(oldTask?.points ?? 0);
+    if (delta) events.push(eventFor(key,name,delta));
+    const teamDelta = (task?.teamPoints ?? 0)-(oldTask?.teamPoints ?? 0);
+    if (id !== TEAM && teamDelta) wallet(next,TEAM).events.push(eventFor(key,name,teamDelta,id));
+  }
+  const oldStats = stats(before), currentStats = stats(after);
+  for (const [flag,value,caption] of [['half',30,'50%'],['full',70,'100%']]) {
+    const delta = (Number(currentStats[flag])-Number(oldStats[flag]))*value;
+    if (delta) events.push(eventFor(key,'Bonus '+caption+' dnia',delta));
+  }
 }
 
 // Wersje harmonogramu zachowują rozkład starszych dni także bez zapisanych odhaczeń.
@@ -251,11 +514,13 @@ function editLists(change) {
     next.schedule.sort((a,b) => a.date.localeCompare(b.date));
   }
   if (last.date > key) last.lists = lists;
-  if (next.days[key]) {
-    const previous = next.days[key];
+  for (const child of next.profiles) {
+    const ledger = wallet(next,child.id);
+    const previous = ledger.days[key];
+    if (!previous) continue;
     const completed = new Map(previous.groups.flatMap(g => g.tasks)
       .filter(t => previous.done.includes(t.id)).map(t => [t.id,t]));
-    const groups = scheduledGroups(key,next);
+    const groups = scheduledGroups(key,next,child.id);
     const retained = new Set(groups.flatMap(g => g.tasks.map(t => t.id)));
     for (const group of groups) group.tasks = group.tasks.map(t => completed.get(t.id) ?? t);
     for (const old of previous.groups) {
@@ -264,7 +529,8 @@ function editLists(change) {
       if (target) target.tasks.push(...tasks);
       else if (tasks.length) groups.push({...old,tasks});
     }
-    next.days[key] = {groups,done:previous.done};
+    ledger.days[key] = {groups,done:previous.done};
+    recordDayChange(next,child.id,key,previous,ledger.days[key]);
   }
   return commit(next);
 }
@@ -273,6 +539,7 @@ let tab = 'today';
 let activeDate = dateKey();
 let month = new Date(parseDay(activeDate).getFullYear(),parseDay(activeDate).getMonth(),1,12);
 let unlocked = false;
+let orderingToday = false;
 let noticeTimer;
 function announce(message, duration = 2600) {
   clearTimeout(noticeTimer);
@@ -280,6 +547,13 @@ function announce(message, duration = 2600) {
   noticeTimer = setTimeout(() => { $('#notice').textContent = ''; }, duration);
 }
 function updateHeader() {
+  applyNight();
+  const child = profile();
+  document.documentElement.style.setProperty('--purple',child.color);
+  document.documentElement.style.setProperty('--hero',themes[child.theme].hero);
+  const icon = child.id === TEAM ? '🤝' : themes[child.theme].icon;
+  $('#profile-switch').innerHTML = `<span aria-hidden="true">${icon}</span><span>${escape(child.name)}</span><span aria-hidden="true">⌄</span>`;
+  $('#profile-switch').title = child.name;
   const {percent} = stats(getDay(dateKey()));
   $('#top-percent').textContent = 'Dziś ' + percent + '%';
   $('#top-progress').value = percent;
@@ -297,9 +571,82 @@ function render(focusKey) {
     else button.removeAttribute('aria-current');
   }
   view.innerHTML = (storageIssue ? `<p class="card panel" role="alert">${escape(storageIssue)}</p>` : '') +
-    ({today:renderToday,rewards:renderRewards,calendar:renderCalendar,manage:renderManage}[tab])();
-  if (tab === 'today') drawHero();
+    ({today:renderToday,rewards:renderRewards,calendar:renderCalendar,packing:renderPacking,manage:renderManage}[tab])();
+  if (tab === 'today') {
+    drawHero();
+    refreshDeadlines();
+  }
   if (focusKey) [...view.querySelectorAll('[data-focus]')].find(node => node.dataset.focus === focusKey)?.focus({preventScroll:true});
+}
+function applyNight() {
+  const hour = new Date().getHours();
+  document.documentElement.classList.toggle('night',state.night === 'on' ||
+    state.night === 'auto' && (hour >= 19 || hour < 7));
+}
+function refreshDeadlines() {
+  const now = new Date();
+  const time = String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  for (const label of view.querySelectorAll('[data-deadline]')) {
+    const late = label.dataset.pending === 'true' && activeDate === dateKey(now) && time >= label.dataset.deadline;
+    label.dataset.late = String(late);
+    label.textContent = '⏰ Do '+label.dataset.deadline+(late ? ' · można jeszcze uzupełnić' : '');
+  }
+}
+function goalCard(id) {
+  const ledger = wallet(state,id);
+  const reward = state.rewards.find(r => r.id === ledger.goal && matches(r.audience,id));
+  const score = balance(state,id);
+  const shared = id === TEAM;
+  const heading = shared ? '🤝 Wspólny cel' : '🎯 Na co zbieram?';
+  return `<section class="card panel"><h2>${heading}</h2>${reward ? `
+      <strong>${escape(reward.emoji)} ${escape(reward.name)}</strong>
+      <progress max="${reward.cost}" value="${Math.max(0,Math.min(score,reward.cost))}" aria-label="${heading}"></progress>
+      <p class="muted">${score} / ${reward.cost} pkt · ${score >= reward.cost ? 'Cel osiągnięty!' : 'Brakuje '+(reward.cost-score)+' pkt'}</p>` :
+      '<p class="muted">Wybierz nagrodę, na którą chcesz zbierać punkty.</p>'}
+    <button class="btn" data-action="goal" data-id="${escape(id)}">${reward ? 'Zmień cel' : 'Wybierz nagrodę'}</button></section>`;
+}
+function goalEditor(id) {
+  const rewards = state.rewards.filter(r => matches(r.audience,id));
+  openForm(id === TEAM ? 'Wspólny cel' : 'Cel oszczędnościowy',
+    `<label class="field">Nagroda<select name="goal"><option value="">Bez celu</option>
+    ${rewards.map(r => `<option value="${escape(r.id)}" ${wallet(state,id).goal === r.id ? 'selected' : ''}>${escape(r.name)} · ${r.cost} pkt</option>`).join('')}</select></label>`,
+    form => {
+      const next = clone(state);
+      wallet(next,id).goal = form.get('goal') || null;
+      return updateState(next);
+    });
+}
+function streak(ledger,threshold,today = dateKey()) {
+  const rescues = new Set(ledger.rescues);
+  const qualifies = key => ledger.days[key] && stats(ledger.days[key])[threshold];
+  let key = qualifies(today) || rescues.has(today) ? today : offsetDay(today,-1);
+  let count = 0;
+  while (validDay(key)) {
+    if (qualifies(key)) count++;
+    else if (!rescues.has(key)) break;
+    key = offsetDay(key,-1);
+  }
+  return count;
+}
+function dailyBadges() {
+  const ledger = wallet();
+  const snapshots = Object.values(ledger.days);
+  const half = streak(ledger,'half');
+  const full = streak(ledger,'full');
+  const groupCount = icon => snapshots.filter(day => day.groups.some(group =>
+    group.emoji === icon && group.tasks.length && group.tasks.every(task => day.done.includes(task.id)))).length;
+  const badges = [];
+  if (groupCount('☀️') >= 3) badges.push('☀️ 3 pełne poranki');
+  if (groupCount('🌙') >= 3) badges.push('🌙 3 pełne wieczory');
+  if (snapshots.filter(day => stats(day).full).length >= 3) badges.push(state.active === TEAM ? '🤝 3 pełne dni razem' : '🏅 3 idealne dni');
+  if (half >= 7) badges.push('🌟 7 dni w passie');
+  return `<div class="day-meta"><span class="badge">🔥 Passa 50% · ${half} dni</span><span class="badge">🏆 Passa 100% · ${full} dni</span>
+    ${badges.map(badge => `<span class="badge">${badge}</span>`).join('')}</div>`;
+}
+function backupNote() {
+  const last = state.backup.last ?? state.backup.since;
+  return dateKey() >= offsetDay(last,14)
+    ? '<p class="backup-note muted">💾 Czas zapisać kopię JSON. Znajdziesz ją w zakładce Zarządzaj.</p>' : '';
 }
 function renderToday() {
   const day = getDay(activeDate);
@@ -307,39 +654,60 @@ function renderToday() {
   const today = dateKey();
   const isToday = activeDate === today;
   const future = activeDate > today;
+  const ordering = isToday && orderingToday;
+  const editableLists = ordering ? new Map(currentLists().map(g => [g.id,new Set(g.tasks.map(t => t.id))])) : new Map();
   return `<section class="hero">
       <canvas class="hero-art" width="470" height="300" aria-hidden="true"></canvas>
-      <div><div class="overline">${dateText(activeDate,{weekday:'long',day:'numeric',month:'long'})}</div>
-      <h1>${isToday ? 'Twoja misja na dziś' : 'Misja z kalendarza'}</h1>
+      <div><div class="overline">${themes[profile().theme].icon} ${escape(themes[profile().theme].name)} · ${dateText(activeDate,{weekday:'long',day:'numeric',month:'long'})}</div>
+      <h1>${isToday ? 'Twoja misja na dziś' : activeDate === offsetDay(today,-1) ? 'Wczoraj · poprawka' : 'Misja z kalendarza'}</h1>
       <p>${future ? 'Tego dnia zadania będą czekały na Ciebie.' : s.full ? 'Brawo! Wszystkie zadania wykonane.' : 'Każde zadanie to punkty do Twojej skarbonki!'}</p>
       <div class="hero-meter"><progress aria-label="Postęp wybranego dnia" max="100" value="${s.percent}"></progress><span>${s.count}/${s.total} zadań</span></div></div>
     </section>
+    <div class="goal-grid">${state.active === TEAM ? '' : goalCard(state.active)}${goalCard(TEAM)}</div>
+    ${backupNote()}
     <div class="milestones">
       <div class="milestone"><i aria-hidden="true">${s.half ? '✅' : '⚡'}</i><div><strong>Połowa zadań</strong>+30 pkt${s.half ? ' zdobyte' : ''}</div></div>
       <div class="milestone"><i aria-hidden="true">${s.full ? '✅' : '🏆'}</i><div><strong>Idealny dzień</strong>+70 pkt${s.full ? ' zdobyte' : ''}</div></div>
     </div>
-    <div class="section-head"><h2>Zadania <span class="muted">· ${s.points} pkt</span></h2>
-      ${isToday ? '' : '<button class="btn" data-action="go-today">Wróć do dziś</button>'}</div>
+    ${dailyBadges()}
+    <div class="section-head"><h2>Zadania <span class="muted">· ${s.points + (state.active === TEAM ? teamCredits(state,activeDate) : 0)} pkt</span></h2>
+      <div class="toolbar">
+        ${isToday ? `<button class="btn" data-action="yesterday">Wczoraj / Poprawka</button><button class="btn" data-action="order-today">${ordering ? 'Zakończ zmianę kolejności' : 'Zmień kolejność'}</button>` : '<button class="btn" data-action="go-today">Wróć do dziś</button>'}
+      </div></div>
+    ${wallet().rescues.includes(activeDate) ? '<p class="daily-tools"><span class="badge">🛟 Dzień ratunkowy</span></p>' : ''}
     ${day.groups.length ? `<div class="routine-grid">${day.groups.map(group => `
-      <section class="card">
+      <section class="card" ${editableLists.has(group.id) ? `data-reorder="list" data-row="${escape(group.id)}"` : ''}>
         <header class="card-head" style="--tint:${tints[group.tint] ?? tints[0]}"><div class="card-title"><span class="list-icon" aria-hidden="true">${escape(group.emoji)}</span><h3>${escape(group.name)}</h3></div>
-          <span class="count">${group.tasks.filter(t => day.done.includes(t.id)).length}/${group.tasks.length}</span></header>
+          <div class="daily-list-tools"><span class="count">${group.tasks.filter(t => day.done.includes(t.id)).length}/${group.tasks.length}</span>
+          ${editableLists.has(group.id) ? grip('list',group.id,group.name) : ''}</div></header>
         <ul class="tasks">${group.tasks.map(task => {
           const done = day.done.includes(task.id);
-          return `<li><button class="task" data-action="toggle" data-id="${escape(task.id)}" data-focus="${escape(task.id)}" aria-pressed="${done}" ${future ? 'disabled' : ''}>
-            <span class="task-icon" aria-hidden="true">${escape(task.emoji)}</span><span class="task-name">${escape(task.name)}</span>
-            <span class="points">+${task.points} pkt</span><span class="check" aria-hidden="true">${done ? '✓' : ''}</span></button></li>`;
-        }).join('')}</ul></section>`).join('')}</div>` : '<p class="card panel">Na ten dzień nie ma zaplanowanych zadań.</p>'}`;
+          const deadline = task.deadline ?? defaultDeadline(task.name);
+          const editable = editableLists.get(group.id)?.has(task.id);
+          return `<li class="daily-task-row" ${editable ? `data-reorder="task" data-row="${escape(task.id)}" data-group="${escape(group.id)}"` : ''}><button class="task" data-action="toggle" data-id="${escape(task.id)}" data-focus="${escape(task.id)}" aria-pressed="${done}" ${future ? 'disabled' : ''}>
+            <span class="task-icon" aria-hidden="true">${escape(task.emoji)}</span><span class="task-name">${escape(task.name)}
+            ${deadline ? `<small class="deadline" data-deadline="${escape(deadline)}" data-pending="${!done}"></small>` : ''}
+            ${state.active !== TEAM && task.teamPoints > 0 ? `<small class="deadline">🤝 +${task.teamPoints} pkt do „Razem”</small>` : ''}</span>
+            <span class="points">+${task.points} pkt</span><span class="check" aria-hidden="true">${done ? '✓' : ''}</span></button>
+            ${editable ? grip('task',task.id,task.name) : ''}</li>`;
+        }).join('')}</ul>
+        ${future ? '' : `<div class="toolbar card-tools">
+          ${actionButton('group-complete','Zaznacz listę',group.id)}
+          ${actionButton('group-clear','Wyczyść listę',group.id)}
+        </div>`}</section>`).join('')}</div>` : '<p class="card panel">Na ten dzień nie ma zaplanowanych zadań.</p>'}`;
 }
 function renderRewards() {
   const score = balance();
-  return title('Sklepik z nagrodami',`Masz ${score} pkt w skarbonce.`) +
-    (state.rewards.length ? `<div class="reward-grid">${state.rewards.map(reward => `
+  const catalog = state.rewards.filter(reward => matches(reward.audience,state.active));
+  const history = wallet().redemptions;
+  return title('Sklepik z nagrodami',`${escape(profile().name)} · ${score} pkt w skarbonce.`) +
+    '<div class="section-head toolbar"><button class="btn" data-action="print-rewards">Drukuj nagrody</button><button class="btn" data-action="statement">Wyciąg skarbonki</button></div>' +
+    (catalog.length ? `<div class="reward-grid">${catalog.map(reward => `
       <article class="card reward"><span class="reward-icon" aria-hidden="true">${escape(reward.emoji)}</span><h3>${escape(reward.name)}</h3>
         <span class="points">${reward.cost} pkt</span><button class="btn primary" data-action="redeem" data-id="${escape(reward.id)}" ${score < reward.cost ? 'disabled' : ''}>Odbierz nagrodę</button></article>`).join('')}</div>` :
       '<p class="card panel">Sklepik jest pusty. Nagrody można dodać w zakładce Zarządzaj.</p>') +
-    `<section class="card panel"><h2>Historia odebranych nagród</h2>${state.redemptions.length ?
-      `<ul class="history">${[...state.redemptions].reverse().map(reward => `<li><span aria-hidden="true">${escape(reward.emoji)}</span> <strong>${escape(reward.name)}</strong> · ${reward.cost} pkt<br><small class="muted">${dateText(reward.date)}</small></li>`).join('')}</ul>` :
+    `<section class="card panel"><h2>Historia odebranych nagród</h2>${history.length ?
+      `<ul class="history">${[...history].reverse().map(reward => `<li><span aria-hidden="true">${escape(reward.emoji)}</span> <strong>${escape(reward.name)}</strong> · ${reward.cost} pkt<br><small class="muted">${dateText(reward.date)}</small></li>`).join('')}</ul>` :
       '<p class="muted">Tutaj pojawi się Twoja pierwsza nagroda.</p>'}</section>`;
 }
 function renderCalendar() {
@@ -352,38 +720,60 @@ function renderCalendar() {
   const cells = Array.from({length:daysInMonth},(_,i) => {
     const key = dateKey(calendarDate(year,m,i+1));
     const s = stats(getDay(key));
+    const points = s.points + (state.active === TEAM ? teamCredits(state,key) : 0);
+    const rescue = wallet().rescues.includes(key);
     return `<button class="day ${s.full ? 'gold' : s.half ? 'half' : ''}" data-action="open-day" data-id="${key}" ${key === today ? 'aria-current="date"' : ''}
-      aria-label="${dateText(key)}, ${s.points} pkt, ${s.percent}%"><b>${i+1}</b><span aria-hidden="true">${s.full ? '⭐' : s.half ? '◐' : '·'} ${s.points} pkt</span></button>`;
+      aria-label="${dateText(key)}, ${points} pkt, ${s.percent}%${rescue ? ', dzień ratunkowy' : ''}"><b>${i+1}</b><span aria-hidden="true">${s.full ? '⭐' : s.half ? '◐' : rescue ? '🛟' : '·'} ${points} pkt</span></button>`;
   });
-  return title('Kalendarz postępów','Wybierz dzień, aby zobaczyć jego zadania i wynik.') +
+  return title('Kalendarz postępów',` ${escape(profile().name)} · Wybierz dzień, aby zobaczyć zadania i wynik.`) +
     `<section class="card panel"><div class="section-head"><button class="square" data-action="previous" data-focus="previous" aria-label="Poprzedni miesiąc" ${year===1 && m===0 ? 'disabled' : ''}>‹</button>
     <h2 style="margin:0;text-transform:capitalize">${name}</h2><button class="square" data-action="next" data-focus="next" aria-label="Następny miesiąc" ${year===9999 && m===11 ? 'disabled' : ''}>›</button></div>
     <div class="calendar">${weekdays.map(day => `<span class="weekday">${day}</span>`).join('')}
     ${'<span aria-hidden="true"></span>'.repeat(blanks)}${cells.join('')}</div>
-    <p class="muted" style="margin-top:12px;font-size:.82rem">⭐ 100% &nbsp; ◐ 50–99% &nbsp; · poniżej 50%</p></section>`;
+    <p class="muted" style="margin-top:12px;font-size:.82rem">⭐ 100% &nbsp; ◐ 50–99% &nbsp; · poniżej 50% &nbsp; 🛟 dzień ratunkowy</p></section>`;
+}
+const audienceName = id => id === ALL ? 'Wszystkie dzieci' : state.profiles.find(p => p.id === id)?.name ?? '';
+const grip = (kind,id,label) => `<button type="button" class="square grip" data-grip="${kind}" data-id="${escape(id)}" aria-label="Przeciągnij ${escape(label)}" title="Przeciągnij">⠿</button>`;
+function audienceField(value, inherited = false) {
+  value ??= inherited ? INHERIT : ALL;
+  return `<label class="field">Przypisanie<select name="audience">${[...(inherited ? [INHERIT] : []),ALL,...state.profiles.map(p => p.id)].map(id =>
+    `<option value="${escape(id)}" ${id === value ? 'selected' : ''}>${escape(id === INHERIT ? 'Tak jak lista' : audienceName(id))}</option>`).join('')}</select></label>`;
 }
 const actionButton = (action,label,id,extra = '') => `<button class="btn ${extra}" data-action="${action}" data-id="${escape(id)}">${label}</button>`;
 function renderManage() {
   const heading = title('Zarządzaj','Ustaw zadania, harmonogram i nagrody.');
   if (!unlocked) return heading + `<section class="card panel"><h2>🔒 Strefa rodzica</h2><p class="muted">Rozwiąż krótkie działanie, aby otworzyć ustawienia.</p>
     <div class="toolbar"><button class="btn primary" data-action="unlock">Otwórz ustawienia</button></div></section>`;
-  return heading + `<div class="section-head"><h2>Listy zadań</h2><div class="toolbar">
+  return heading + `<section class="card panel"><h2>Passa i wygląd</h2>
+    <p class="muted">${escape(profile().name)} · Dzień ratunkowy podtrzymuje passę bez dodawania punktów.</p>
+    <div class="toolbar"><button class="btn" data-action="rescue">Dzień ratunkowy</button>
+    <button class="btn" data-action="statement">Wyciąg skarbonki</button>
+    <button class="btn" data-action="night">Tryb nocny</button></div></section>
+    <section class="card panel"><h2>Profile dzieci</h2>
+    ${state.profiles.map(p => `<div class="edit-row"><span class="edit-label">${p.id === TEAM ? '🤝' : themes[p.theme].icon} <strong>${escape(p.name)}</strong> · ${themes[p.theme].name}</span>
+    ${actionButton('profile-edit','Edytuj profil',p.id)}</div>`).join('')}
+    <div class="toolbar"><button class="btn" data-action="profile-edit">Dodaj dziecko</button></div></section>
+    <div class="section-head"><h2>Listy zadań</h2><div class="toolbar">
       <button class="btn primary" data-action="list">Dodaj listę</button><button class="btn" data-action="lock">Zablokuj ustawienia</button></div></div>
-    <div class="editor-grid">${currentLists().map(group => `<section class="card panel"><div class="section-head">
-      <div><h3>${escape(group.emoji)} ${escape(group.name)}</h3><small class="muted">${group.days === null ? 'Codziennie' : group.days.map(i => weekdays[i]).join(', ')}</small></div>
-      <div class="toolbar">${actionButton('list','Edytuj listę',group.id)}${actionButton('delete-list','Usuń listę',group.id,'danger')}</div></div>
-      ${group.tasks.map((task,i) => `<div class="edit-row"><span class="edit-label">${escape(task.emoji)} <strong>${escape(task.name)}</strong> · ${task.points} pkt
-      ${task.date ? `<br><small class="muted">Tylko ${dateText(task.date)}</small>` : ''}</span>
+    <div class="editor-grid">${currentLists().map((group,index,all) => `<section class="card panel" data-reorder="list" data-row="${escape(group.id)}"><div class="section-head">
+      <div><h3>${escape(group.emoji)} ${escape(group.name)}</h3><small class="muted">${group.days === null ? 'Codziennie' : group.days.map(i => weekdays[i]).join(', ')} · ${escape(audienceName(group.audience))}</small></div>
+      <div class="toolbar">${grip('list',group.id,group.name)}
+      <button class="square" data-action="list-up" data-id="${escape(group.id)}" aria-label="Przesuń listę wyżej" ${index===0 ? 'disabled' : ''}>↑</button>
+      <button class="square" data-action="list-down" data-id="${escape(group.id)}" aria-label="Przesuń listę niżej" ${index===all.length-1 ? 'disabled' : ''}>↓</button>
+      ${actionButton('list','Edytuj listę',group.id)}${actionButton('delete-list','Usuń listę',group.id,'danger')}</div></div>
+      ${group.tasks.map((task,i) => `<div class="edit-row" data-reorder="task" data-row="${escape(task.id)}" data-group="${escape(group.id)}"><span class="edit-label">${escape(task.emoji)} <strong>${escape(task.name)}</strong> · ${task.points} pkt
+      <br><small class="muted">${escape(audienceName(task.audience === INHERIT ? group.audience : task.audience))}${task.date ? ` · tylko ${dateText(task.date)}` : ''}${task.deadline ? ` · do ${escape(task.deadline)}` : ''}${task.teamPoints ? ` · 🤝 +${task.teamPoints} pkt` : ''}</small></span>
+      ${grip('task',task.id,task.name)}
       <button class="square" data-action="up" data-id="${escape(task.id)}" data-focus="up-${escape(task.id)}" aria-label="Przesuń wyżej: ${escape(task.name)}" ${i===0 ? 'disabled' : ''}>↑</button>
       <button class="square" data-action="down" data-id="${escape(task.id)}" data-focus="down-${escape(task.id)}" aria-label="Przesuń niżej: ${escape(task.name)}" ${i===group.tasks.length-1 ? 'disabled' : ''}>↓</button>
       ${actionButton('task','Edytuj',task.id)}${actionButton('delete-task','Usuń',task.id,'danger')}</div>`).join('')}
       <div class="toolbar">${actionButton('new-task','Dodaj zadanie',group.id)}${actionButton('one-off','Dodaj jednorazowe',group.id)}</div></section>`).join('')}</div>
     <section class="card panel"><h2>Nagrody</h2>
-      ${state.rewards.map(reward => `<div class="edit-row"><span class="edit-label">${escape(reward.emoji)} <strong>${escape(reward.name)}</strong> · ${reward.cost} pkt</span>
+      ${state.rewards.map(reward => `<div class="edit-row"><span class="edit-label">${escape(reward.emoji)} <strong>${escape(reward.name)}</strong> · ${reward.cost} pkt · ${escape(audienceName(reward.audience))}</span>
       ${actionButton('reward','Edytuj',reward.id)}${actionButton('delete-reward','Usuń',reward.id,'danger')}</div>`).join('')}
       <div class="toolbar"><button class="btn" data-action="reward">Dodaj nagrodę</button></div></section>
-    <section class="card panel"><h2>Kopia zapasowa</h2><p class="muted">Przenieś zadania, punkty i historię na inne urządzenie.</p>
-      <div class="toolbar"><button class="btn" data-action="export">Eksportuj JSON</button><button class="btn" data-action="import">Importuj JSON</button></div></section>`;
+    <section class="card panel"><h2>Kopia zapasowa</h2><p class="muted">Przenieś zadania, punkty i historię na inne urządzenie.</p>${backupNote()}
+      <div class="toolbar"><button class="btn" data-action="export">Eksportuj JSON</button><button class="btn" data-action="import">Importuj JSON</button><button class="btn" data-action="refresh">Odśwież aplikację</button></div></section>`;
 }
 
 // Dialogi współdzielą walidację pól, obsługę klawiatury i komunikaty błędów.
@@ -424,6 +814,51 @@ function itemFields(form) {
 function confirmAction(heading,description,callback,label = 'Potwierdź') {
   openForm(heading,`<p>${escape(description)}</p>`,callback,label);
 }
+function showStatement(limit = 30) {
+  const owner = profile();
+  const events = wallet().events;
+  const rows = events.slice(-limit).reverse().map(event => `<li class="point-entry">
+    <span>${escape(event.label)}<br><small class="muted">${dateText(event.date)} · ${escape(owner.name)}
+    ${event.source ? ' · wkład: '+escape(audienceName(event.source)) : ''}
+    ${event.day !== event.date ? ' · zadania z '+dateText(event.day) : ''}</small></span>
+    <strong class="${event.delta > 0 ? 'point-positive' : 'point-negative'}">${event.delta > 0 ? '+' : '−'}${Math.abs(event.delta)} pkt</strong></li>`).join('');
+  dialog.innerHTML = `<h2 id="dialog-title">Wyciąg skarbonki</h2><p class="muted">${escape(owner.name)} · Saldo ${balance()} pkt</p>
+    ${rows ? '<ul class="history">'+rows+'</ul>' : '<p>Nie ma jeszcze zdarzeń.</p>'}
+    <div class="toolbar" style="margin-top:12px"><button type="button" class="btn" data-close>Zamknij</button>
+    ${events.length > limit ? '<button type="button" class="btn" data-more>Pokaż starsze</button>' : ''}</div>`;
+  dialog.querySelector('[data-close]').onclick = () => dialog.close();
+  const more = dialog.querySelector('[data-more]');
+  if (more) more.onclick = () => showStatement(limit+30);
+  if (!dialog.open) dialog.showModal();
+  else (more ?? dialog.querySelector('[data-close]')).focus({preventScroll:true});
+}
+function rescueEditor() {
+  const today = dateKey();
+  const active = state.active;
+  const list = [...wallet().rescues].sort().reverse();
+  openForm('Dzień ratunkowy',
+    `<p>${escape(profile().name)} · Pomiń dzień w obliczaniu passy. Odhaczenia i punkty pozostają bez zmian.</p>` +
+    field('Data','day',offsetDay(today,-1),`type="date" required max="${today}"`) +
+    '<label class="field">Działanie<select name="operation"><option value="add">Ustaw dzień ratunkowy</option><option value="remove">Cofnij dzień ratunkowy</option></select></label>' +
+    (list.length ? `<p class="muted">Zapisane dni: ${list.map(key => dateText(key)).join(', ')}</p>` : ''),
+    form => {
+      const key = form.get('day');
+      if (!validDay(key) || key > dateKey()) throw new Error('Wybierz dzisiejszą lub wcześniejszą datę.');
+      const next = clone(state);
+      const ledger = wallet(next,active);
+      const rescues = new Set(ledger.rescues);
+      if (form.get('operation') === 'remove') rescues.delete(key);
+      else rescues.add(key);
+      ledger.rescues = [...rescues];
+      return updateState(next);
+    });
+}
+function nightEditor() {
+  const options = {auto:'Automatycznie (19:00–07:00)',on:'Zawsze włączony',off:'Wyłączony'};
+  openForm('Tryb nocny',`<label class="field">Łagodniejsze kolory<select name="night">
+    ${Object.entries(options).map(([key,name]) => `<option value="${key}" ${state.night === key ? 'selected' : ''}>${name}</option>`).join('')}</select></label>`,
+    form => updateState({...state,night:form.get('night')}));
+}
 function parentGate(heading, description, callback, label) {
   const a = 13+Math.floor(Math.random()*16);
   const b = 8+Math.floor(Math.random()*15);
@@ -437,7 +872,7 @@ function parentGate(heading, description, callback, label) {
 function listEditor(id) {
   const group = currentLists().find(g => g.id === id);
   openForm(group ? 'Edytuj listę' : 'Dodaj listę',
-    nameField(group?.name) + emojiField(group?.emoji ?? '⭐') +
+    nameField(group?.name) + emojiField(group?.emoji ?? '⭐') + audienceField(group?.audience) +
     `<label class="field">Harmonogram<select name="schedule"><option value="daily">Codziennie</option>
       <option value="selected" ${group?.days ? 'selected' : ''}>Wybrane dni tygodnia</option></select></label>
       <fieldset><legend>Dni tygodnia</legend><div class="week-options">
@@ -447,8 +882,8 @@ function listEditor(id) {
       const days = form.get('schedule') === 'daily' ? null : form.getAll('days').map(Number);
       if (days && !days.length) throw new Error('Wybierz co najmniej jeden dzień.');
       return updateLists(lists => {
-        if (group) Object.assign(lists.find(g => g.id === id),fields,{days});
-        else lists.push({id:uid(),...fields,days,tasks:[]});
+        if (group) Object.assign(lists.find(g => g.id === id),fields,{days,audience:form.get('audience')});
+        else lists.push({id:uid(),...fields,days,audience:form.get('audience'),tasks:[]});
       });
     },'Zapisz',form => {
       const schedule = form.elements.schedule;
@@ -462,14 +897,17 @@ function taskEditor(group, task, oneOff) {
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate()+1);
   openForm(task ? 'Edytuj zadanie' : oneOff ? 'Dodaj zadanie jednorazowe' : 'Dodaj zadanie',
-    nameField(task?.name) + emojiField(task?.emoji ?? '⭐') +
+    nameField(task?.name) + emojiField(task?.emoji ?? '⭐') + audienceField(task?.audience,true) +
     field('Punkty','points',task?.points ?? 10,'required type="number" min="5" max="30" step="1" inputmode="numeric"') +
+    field('Godzina graniczna (opcjonalnie)','deadline',task?.deadline ?? defaultDeadline(task?.name),'type="time"') +
+    field('Dodatkowe punkty do „Razem” (0–30)','teamPoints',task?.teamPoints ?? 0,'required type="number" min="0" max="30" step="1" inputmode="numeric"') +
     field('Data zadania jednorazowego (opcjonalnie)','date',task?.date ?? (oneOff ? dateKey(tomorrow) : ''),'type="date"'),
     form => {
       const date = form.get('date');
       if (oneOff && !date) throw new Error('Wybierz datę zadania jednorazowego.');
       if (date && (!validDay(date) || (date !== task?.date && date < dateKey()))) throw new Error('Wybierz dzisiejszą lub przyszłą datę.');
-      const fields = {...itemFields(form),points:Number(form.get('points')),date};
+      const fields = {...itemFields(form),points:Number(form.get('points')),date,audience:form.get('audience'),
+        deadline:form.get('deadline'),teamPoints:Number(form.get('teamPoints'))};
       return updateLists(lists => {
         const tasks = lists.find(g => g.id === group.id).tasks;
         if (task) Object.assign(tasks.find(t => t.id === task.id),fields);
@@ -480,32 +918,181 @@ function taskEditor(group, task, oneOff) {
 function rewardEditor(id) {
   const reward = state.rewards.find(r => r.id === id);
   openForm(reward ? 'Edytuj nagrodę' : 'Dodaj nagrodę',
-    nameField(reward?.name) + emojiField(reward?.emoji ?? '🎁') +
+    nameField(reward?.name) + emojiField(reward?.emoji ?? '🎁') + audienceField(reward?.audience) +
     field('Koszt w punktach','cost',reward?.cost ?? 150,'required type="number" min="1" max="999999" step="1" inputmode="numeric"'),
     form => {
       const next = clone(state);
-      const fields = {...itemFields(form),cost:Number(form.get('cost'))};
+      const fields = {...itemFields(form),cost:Number(form.get('cost')),audience:form.get('audience')};
       if (reward) Object.assign(next.rewards.find(r => r.id === id),fields);
       else next.rewards.push({id:uid(),...fields});
+      if (reward) {
+        for (const child of next.profiles) {
+          const ledger = wallet(next,child.id);
+          if (ledger.goal === id && !matches(fields.audience,child.id)) ledger.goal = null;
+        }
+      }
       return updateState(next);
     });
 }
 function redeem(id) {
   const reward = state.rewards.find(r => r.id === id);
-  if (!reward || balance() < reward.cost) return;
+  if (!reward || !matches(reward.audience,state.active) || balance() < reward.cost) return;
+  const owner = state.active;
   parentGate('Odebrać nagrodę?',`${reward.emoji} ${reward.name}\nKoszt: ${reward.cost} pkt`, () => {
     const current = state.rewards.find(r => r.id === id);
-    if (!current || current.cost !== reward.cost || balance() < current.cost) throw new Error('Sprawdź ponownie nagrodę i dostępne punkty.');
+    if (state.active !== owner || !current || !matches(current.audience,owner) || current.cost !== reward.cost || balance() < current.cost) throw new Error('Sprawdź ponownie nagrodę i dostępne punkty.');
     const next = clone(state);
-    next.redemptions.push({...current,date:dateKey()});
+    const key = dateKey();
+    wallet(next).redemptions.push({...current,date:key});
+    wallet(next).events.push(eventFor(key,current.name,-current.cost));
     if (!updateState(next)) return false;
     celebrate(true);
     announce('🎁 Nagroda odebrana!');
     return true;
   },'Odbierz nagrodę');
 }
+function profileMenu() {
+  const buttons = state.profiles.map(p => `<button type="button" class="btn ${p.id === state.active ? 'primary' : ''}" data-profile="${escape(p.id)}"
+    aria-pressed="${p.id === state.active}">${p.id === TEAM ? '🤝' : themes[p.theme].icon} ${escape(p.name)}</button>`).join('');
+  dialog.innerHTML = `<h2 id="dialog-title">Wybierz profil</h2><div class="toolbar" style="margin-top:14px">${buttons}
+    <button type="button" class="btn" data-close>Zamknij</button></div>`;
+  dialog.querySelector('[data-close]').onclick = () => dialog.close();
+  dialog.querySelectorAll('[data-profile]').forEach(button => {
+    button.onclick = () => {
+      if (button.dataset.profile === state.active) return dialog.close();
+      if (commit({...state,active:button.dataset.profile})) {
+        dialog.close();
+        unlocked = false;
+        orderingToday = false;
+        render();
+      }
+    };
+  });
+  dialog.showModal();
+}
+function profileEditor(id) {
+  const child = state.profiles.find(p => p.id === id);
+  const select = (name,label,options,value) => `<label class="field">${label}<select name="${name}">
+    ${Object.entries(options).map(([key,text]) => `<option value="${key}" ${key === value ? 'selected' : ''}>${text}</option>`).join('')}</select></label>`;
+  openForm(child ? 'Edytuj profil' : 'Dodaj dziecko',
+    (id === TEAM ? '<p>🤝 Razem</p>' : field('Imię dziecka','name',child?.name,'required maxlength="32"')) +
+    select('theme','Motyw',Object.fromEntries(Object.entries(themes).map(([key,t]) => [key,t.icon+' '+t.name])),child?.theme ?? 'space') +
+    select('color','Kolor przewodni',colors,child?.color ?? themes.space.accent),
+    form => {
+      const name = id === TEAM ? 'Razem' : form.get('name').trim();
+      if (!name) throw new Error('Wpisz imię dziecka.');
+      const next = clone(state);
+      const theme = form.get('theme');
+      const color = form.get('color');
+      if (child) Object.assign(next.profiles.find(p => p.id === id),{name,theme,color});
+      else {
+        const added = {...makeProfile(name,theme),color};
+        next.profiles.splice(next.profiles.findIndex(p => p.id === TEAM),0,added);
+        next.wallets[added.id] = newWallet();
+      }
+      return updateState(next);
+    },'Zapisz',form => {
+      form.elements.theme.onchange = () => {
+        form.elements.color.value = themes[form.elements.theme.value].accent;
+      };
+    });
+}
+function renderPacking() {
+  const packed = wallet().packed;
+  return title('Checklista pakowania',`${escape(profile().name)} · Zaznacz rzeczy, które są już spakowane.`) +
+    '<div class="toolbar"><button class="btn primary" data-action="pack-list">Dodaj listę</button><button class="btn" data-action="print-packing">Drukuj wszystkie listy</button></div>' +
+    (state.packing.length ? `<div class="pack-grid">${state.packing.map(list => {
+      const done = packed[list.id] ?? [];
+      return `<section class="card panel"><div class="section-head"><h2>${escape(list.emoji)} ${escape(list.name)}</h2><span class="count">${done.length}/${list.items.length}</span></div>
+        <ul class="tasks">${list.items.map(item => `<li class="edit-row">
+          <button class="task edit-label" data-action="pack-toggle" data-list="${escape(list.id)}" data-id="${escape(item.id)}" data-focus="pack-${escape(item.id)}" aria-pressed="${done.includes(item.id)}">
+          <span class="check" aria-hidden="true">${done.includes(item.id) ? '✓' : ''}</span><span class="task-name">${escape(item.name)}</span></button>
+          <button class="square" data-action="pack-item" data-list="${escape(list.id)}" data-id="${escape(item.id)}" aria-label="Edytuj ${escape(item.name)}">✏️</button>
+          <button class="square" data-action="pack-remove-item" data-list="${escape(list.id)}" data-id="${escape(item.id)}" aria-label="Usuń ${escape(item.name)}">🗑️</button>
+        </li>`).join('')}</ul>
+        <div class="toolbar">
+          <button class="btn" data-action="pack-item" data-list="${escape(list.id)}">Dodaj pozycję</button>
+          <button class="btn" data-action="pack-reset" data-id="${escape(list.id)}" ${done.length ? '' : 'disabled'}>Wyczyść odhaczenia</button>
+          ${actionButton('pack-list','Edytuj listę',list.id)}${actionButton('pack-remove-list','Usuń listę',list.id,'danger')}
+          ${actionButton('print-packing','Drukuj',list.id)}
+        </div></section>`;
+    }).join('')}</div>` : '<p class="card panel">Dodaj pierwszą listę rzeczy do zabrania.</p>');
+}
+function packingGate(callback) {
+  parentGate('Strefa rodzica','Potwierdź, aby zmienić listę pakowania.',callback,'Dalej');
+}
+function packingEditor(id) {
+  const list = state.packing.find(g => g.id === id);
+  openForm(list ? 'Edytuj listę pakowania' : 'Dodaj listę pakowania',
+    nameField(list?.name)+emojiField(list?.emoji ?? '🎒'),form => {
+      const next = clone(state);
+      const fields = itemFields(form);
+      if (list) Object.assign(next.packing.find(g => g.id === id),fields);
+      else next.packing.push({id:uid(),...fields,items:[]});
+      return updateState(next);
+    });
+}
+function packingItemEditor(listId,id) {
+  const item = state.packing.find(list => list.id === listId).items.find(item => item.id === id);
+  openForm(item ? 'Edytuj pozycję' : 'Dodaj pozycję',nameField(item?.name),form => {
+    const name = form.get('name').trim();
+    if (!name) throw new Error('Wpisz nazwę pozycji.');
+    const next = clone(state);
+    const items = next.packing.find(list => list.id === listId).items;
+    if (item) items.find(item => item.id === id).name = name;
+    else items.push({id:uid(),name});
+    return updateState(next);
+  });
+}
+function togglePacking(listId,id) {
+  const next = clone(state);
+  const packed = wallet(next).packed;
+  const done = packed[listId] ?? [];
+  packed[listId] = done.includes(id) ? done.filter(item => item !== id) : [...done,id];
+  updateState(next,'pack-'+id);
+}
+function resetPacking(id) {
+  const next = clone(state);
+  delete wallet(next).packed[id];
+  if (updateState(next)) announce('Lista jest gotowa do kolejnego pakowania.');
+}
+function deletePacking(listId,id) {
+  const list = state.packing.find(item => item.id === listId);
+  const item = list.items.find(item => item.id === id);
+  confirmAction(item ? 'Usunąć pozycję?' : 'Usunąć listę?',item?.name ?? list.name,() => {
+    const next = clone(state);
+    if (item) next.packing.find(g => g.id === listId).items = list.items.filter(entry => entry.id !== id);
+    else next.packing = next.packing.filter(group => group.id !== listId);
+    for (const {packed} of Object.values(next.wallets)) {
+      if (!item) delete packed[listId];
+      else if (packed[listId]) packed[listId] = packed[listId].filter(entry => entry !== id);
+    }
+    return updateState(next);
+  },'Usuń');
+}
+function printSheet(id) {
+  const sheet = document.createElement('div');
+  sheet.className = 'print-only';
+  if (tab === 'rewards') {
+    const sections = [['Nagrody indywidualne',state.rewards.filter(r => r.audience !== TEAM)],
+      ['Nagrody wspólne',state.rewards.filter(r => r.audience === TEAM)]];
+    sheet.innerHTML = '<h1>PunktoLandia · Nagrody</h1>'+sections.map(([name,rewards]) =>
+      `<section><h2>${name}</h2>${rewards.length ? '<ul>'+rewards.map(r =>
+        `<li>${escape(r.emoji)} ${escape(r.name)} · <strong>${r.cost} pkt</strong>${r.audience !== TEAM && r.audience !== ALL ? ' · '+escape(audienceName(r.audience)) : ''}</li>`).join('')+'</ul>' : '<p>Brak nagród.</p>'}</section>`).join('');
+  } else {
+    const lists = id ? state.packing.filter(list => list.id === id) : state.packing;
+    sheet.innerHTML = '<h1>PunktoLandia · Rzeczy do zabrania</h1>'+lists.map(list =>
+      `<section><h2>${escape(list.emoji)} ${escape(list.name)}</h2><ul>${list.items.map(item =>
+        `<li>□ &nbsp;${escape(item.name)}</li>`).join('')}</ul></section>`).join('');
+  }
+  view.querySelector('.print-only')?.remove();
+  view.append(sheet);
+  window.print();
+}
+
 function exportBackup() {
-  const url = URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));
+  const snapshot = {...state,backup:{...state.backup,last:dateKey()}};
+  const url = URL.createObjectURL(new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'}));
   const link = document.createElement('a');
   link.href = url;
   link.download = `PunktoLandia-${dateKey()}.json`;
@@ -513,6 +1100,7 @@ function exportBackup() {
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url),30000);
+  updateState(snapshot);
 }
 function importBackup() {
   openForm('Importuj kopię zapasową',`<p>Wczytanie kopii zastąpi dane zapisane na tym urządzeniu.</p>
@@ -523,7 +1111,8 @@ function importBackup() {
       try { data = JSON.parse(await file.text()); }
       catch { throw new Error('Nie udało się odczytać pliku JSON.'); }
       if (!dialog.open || !unlocked || tab !== 'manage') return false;
-      if (!updateState(validate(data))) return false;
+      if (!commit(upgrade(data),true)) return false;
+      render();
       announce('Kopia zapasowa została wczytana.');
       return true;
     },'Wczytaj i zastąp dane');
@@ -576,14 +1165,17 @@ function celebrate(bonus) {
 }
 function toggleTask(id) {
   if (activeDate > dateKey()) return;
-  const day = clone(getDay(activeDate));
+  const previous = getDay(activeDate);
+  const day = clone(previous);
   const task = day.groups.flatMap(g => g.tasks).find(t => t.id === id);
   if (!task) return;
   const before = stats(day);
   const removed = day.done.includes(id);
   day.done = removed ? day.done.filter(value => value !== id) : [...day.done,id];
   const after = stats(day);
-  const next = {...state,days:{...state.days,[activeDate]:day}};
+  const next = clone(state);
+  wallet(next).days[activeDate] = day;
+  recordDayChange(next,state.active,activeDate,previous,day);
   if (!updateState(next,id)) return;
   if (removed) {
     announce(`Cofnięto ${before.points-after.points} pkt${before.bonus > after.bonus ? ' wraz z premią' : ''}.`);
@@ -592,6 +1184,33 @@ function toggleTask(id) {
   const bonus = after.bonus-before.bonus;
   celebrate(bonus > 0);
   announce(bonus ? `🎉 ${after.full ? 'Idealny dzień!' : 'Brawo, połowa zadań!'} +${bonus} pkt premii` : `✨ +${task.points} pkt do skarbonki!`);
+}
+function changeGroup(id,complete) {
+  const key = activeDate;
+  const owner = state.active;
+  const group = getDay(key).groups.find(group => group.id === id);
+  if (!group || key > dateKey()) return;
+  const heading = complete ? 'Zaznaczyć całą listę?' : 'Wyczyścić odhaczenia listy?';
+  confirmAction(heading,group.name,() => {
+    if (activeDate !== key || state.active !== owner) return false;
+    const previous = getDay(key);
+    const ids = new Set(group.tasks.map(t => t.id));
+    const done = new Set(previous.done);
+    for (const taskId of ids) {
+      if (complete) done.add(taskId);
+      else done.delete(taskId);
+    }
+    const after = {...previous,done:[...done]};
+    const diff = stats(after).points-stats(previous).points;
+    if (!diff) return true;
+    const next = clone(state);
+    wallet(next).days[key] = after;
+    recordDayChange(next,owner,key,previous,after);
+    if (!updateState(next)) return false;
+    if (diff > 0) celebrate(stats(after).bonus > stats(previous).bonus);
+    announce(diff > 0 ? `✨ +${diff} pkt do skarbonki!` : `Cofnięto ${-diff} pkt.`);
+    return true;
+  },complete ? 'Zaznacz' : 'Wyczyść');
 }
 
 function updateState(next, focusKey) {
@@ -607,6 +1226,7 @@ function updateLists(change, focusKey) {
 function switchTab(next) {
   if (next === 'today') activeDate = dateKey();
   if (next !== 'manage') unlocked = false;
+  orderingToday = false;
   tab = next;
   render();
   window.scrollTo(0,0);
@@ -615,6 +1235,7 @@ document.querySelector('.nav').addEventListener('click',event => {
   const button = event.target.closest('[data-tab]');
   if (button) switchTab(button.dataset.tab);
 });
+$('#profile-switch').addEventListener('click',profileMenu);
 $('#sound').addEventListener('click',() => {
   if (commit({...state,muted:!state.muted})) {
     updateHeader();
@@ -626,6 +1247,32 @@ view.addEventListener('click',event => {
   if (!button || button.disabled) return;
   const {action,id} = button.dataset;
   switch (action) {
+    case 'statement': return showStatement();
+    case 'goal': return goalEditor(id);
+    case 'group-complete': return changeGroup(id,true);
+    case 'group-clear': return changeGroup(id,false);
+    case 'yesterday':
+      orderingToday = false;
+      activeDate = offsetDay(dateKey(),-1);
+      render();
+      return window.scrollTo(0,0);
+    case 'order-today':
+      if (orderingToday) {
+        orderingToday = false;
+        return render();
+      }
+      return parentGate('Zmień kolejność','Przeciągnij uchwyty ⠿ przy listach i zadaniach, aby zmienić ich kolejność w harmonogramie.',() => {
+        orderingToday = true;
+        render();
+      },'Pokaż uchwyty');
+    case 'print-rewards': return printSheet();
+    case 'print-packing': return printSheet(id);
+    case 'pack-toggle': return togglePacking(button.dataset.list,id);
+    case 'pack-list': return packingGate(() => packingEditor(id));
+    case 'pack-item': return packingGate(() => packingItemEditor(button.dataset.list,id));
+    case 'pack-remove-list': return packingGate(() => deletePacking(id));
+    case 'pack-remove-item': return packingGate(() => deletePacking(button.dataset.list,id));
+    case 'pack-reset': return resetPacking(id);
     case 'toggle': return toggleTask(id);
     case 'go-today': return switchTab('today');
     case 'redeem': return redeem(id);
@@ -650,7 +1297,13 @@ view.addEventListener('click',event => {
   const task = group?.tasks.find(t => t.id === id);
   switch (action) {
     case 'lock': unlocked = false; return render();
+    case 'rescue': return rescueEditor();
+    case 'night': return nightEditor();
     case 'list': return listEditor(id);
+    case 'profile-edit': return profileEditor(id);
+    case 'refresh': return location.reload();
+    case 'list-up':
+    case 'list-down': return stepOrder('list',id,action === 'list-up' ? -1 : 1);
     case 'reward': return rewardEditor(id);
     case 'new-task': return taskEditor(group,null,false);
     case 'one-off': return taskEditor(group,null,true);
@@ -664,7 +1317,12 @@ view.addEventListener('click',event => {
       }),'Usuń zadanie');
     case 'delete-reward':
       return confirmAction('Usunąć nagrodę?',state.rewards.find(r => r.id === id).name,
-        () => updateState({...state,rewards:state.rewards.filter(r => r.id !== id)}),'Usuń nagrodę');
+        () => {
+          const next = clone(state);
+          next.rewards = next.rewards.filter(r => r.id !== id);
+          for (const ledger of Object.values(next.wallets)) if (ledger.goal === id) ledger.goal = null;
+          return updateState(next);
+        },'Usuń nagrodę');
     case 'up':
     case 'down':
       return updateLists(lists => {
@@ -678,11 +1336,72 @@ view.addEventListener('click',event => {
   }
 });
 
+function orderedItems(lists,kind,groupId) {
+  return kind === 'list' ? lists : lists.find(group => group.id === groupId).tasks;
+}
+function stepOrder(kind,id,delta,groupId) {
+  const items = orderedItems(currentLists(),kind,groupId);
+  const target = items[items.findIndex(item => item.id === id)+delta];
+  if (target) reorder(kind,id,target.id,groupId,delta > 0);
+}
+function reorder(kind,id,target,groupId,after) {
+  if (id === target) return;
+  updateLists(lists => {
+    const items = orderedItems(lists,kind,groupId);
+    const [moved] = items.splice(items.findIndex(item => item.id === id),1);
+    items.splice(items.findIndex(item => item.id === target)+Number(after),0,moved);
+  });
+}
+const canReorder = () => (unlocked && tab === 'manage') ||
+  (orderingToday && tab === 'today' && activeDate === dateKey());
+
+// Pointer Events obsługują dotyk i mysz. Przewijanie jest blokowane tylko na uchwycie.
+let drag;
+view.addEventListener('pointerdown',event => {
+  const handle = event.target.closest('[data-grip]');
+  if (!handle || !event.isPrimary || event.button !== 0 || !canReorder()) return;
+  const kind = handle.dataset.grip;
+  const row = handle.closest('[data-reorder="'+kind+'"]');
+  drag = {pointer:event.pointerId,kind,row,handle,group:row.dataset.group,target:null,after:false};
+  handle.setPointerCapture(event.pointerId);
+  row.classList.add('dragging');
+});
+view.addEventListener('pointermove',event => {
+  if (drag?.pointer !== event.pointerId) return;
+  const hit = document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-reorder="'+drag.kind+'"]');
+  drag.target?.classList.remove('drop-target','drop-after');
+  drag.target = hit && hit !== drag.row && (drag.kind === 'list' || hit.dataset.group === drag.group) ? hit : null;
+  if (drag.target) {
+    const rect = drag.target.getBoundingClientRect();
+    drag.after = event.clientY > rect.top+rect.height/2;
+    drag.target.classList.add('drop-target');
+    drag.target.classList.toggle('drop-after',drag.after);
+  }
+  const top = document.querySelector('.top').getBoundingClientRect().bottom;
+  const bottom = document.querySelector('.nav').getBoundingClientRect().top;
+  if (event.clientY < top+24) window.scrollBy(0,-18);
+  if (event.clientY > bottom-24) window.scrollBy(0,18);
+});
+function endDrag(event) {
+  if (drag?.pointer !== event.pointerId) return;
+  const {row,target,kind,group,after} = drag;
+  drag = null;
+  row.classList.remove('dragging');
+  target?.classList.remove('drop-target','drop-after');
+  if (event.type === 'pointerup' && target && canReorder()) {
+    reorder(kind,row.dataset.row,target.dataset.row,group,after);
+  }
+}
+for (const event of ['pointerup','pointercancel','lostpointercapture']) view.addEventListener(event,endDrag);
+
 // Po północy otwarty ekran „Dziś” podąża za lokalną datą.
 let observedToday = dateKey();
 function refreshDate() {
   const day = dateKey();
+  applyNight();
+  refreshDeadlines();
   if (day === observedToday) return;
+  orderingToday = false;
   if (activeDate === observedToday) activeDate = day;
   observedToday = day;
   render();
@@ -715,8 +1434,8 @@ function drawHero() {
   const ctx = $('.hero-art').getContext('2d');
   if (!ctx) return;
   const radial = ctx.createRadialGradient(295,158,18,295,158,195);
-  radial.addColorStop(0,'#6845a4');
-  radial.addColorStop(1,'#2b1d5300');
+  radial.addColorStop(0,profile().color);
+  radial.addColorStop(1,themes[profile().theme].hero+'00');
   ctx.fillStyle = radial;
   ctx.fillRect(0,0,470,300);
   ctx.save();
@@ -739,6 +1458,9 @@ function drawHero() {
   }
   ctx.beginPath(); ctx.arc(287,148,9,0,Math.PI); ctx.strokeStyle = '#654329'; ctx.lineWidth = 3; ctx.stroke();
   for (const [x,y,r,c] of [[152,77,16,'#c29dff'],[390,63,20,'#f9d171'],[402,208,23,'#bb99ff'],[185,225,12,'#f9d171'],[235,53,9,'#a57af2'],[342,231,8,'#f09cbf'],[442,124,10,'#f09cbf'],[136,190,7,'#80d8bb']]) star(ctx,x,y,r,c,.17);
+  ctx.font = '35px system-ui';
+  ctx.textAlign = 'center';
+  ctx.fillText(profile().id === TEAM ? '🤝' : themes[profile().theme].icon,386,237);
 }
 function attachManifest() {
   const icons = [192,512].map(size => {
